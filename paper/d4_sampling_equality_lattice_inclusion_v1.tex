@@ -1,0 +1,1157 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,array,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Sufficient Lattice Density or Near-Maximal Projected Pair Counts Force 4D Checkerboard Rigidity at the Unit Fourier Gap},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Lattice Density, Sampling Equality, and Projected Pairs for $D_4$]{Sufficient Lattice Density or Near-Maximal Projected Pair Counts Force 4D Checkerboard Rigidity at the Unit Fourier Gap}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B21; Secondary 42B10, 52C17, 11H31}
+\keywords{four-dimensional checkerboard lattice, Gaussian core model, crystallization, Fourier gap, sampling rank bound, periodic complement, lattice inclusion, projected pairs}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25780678}{December 30, 2026, 06:40 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/MZBKS.SNQLK}{mathpreprints.org/MZBKS.SNQLK}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We prove four purely analytic rigidity theorems for translation-bounded counting measures with an open Fourier gap, requiring no periodicity or structural regularity on the remaining points, and deduce conditional high-density Gaussian optimality of the four-dimensional checkerboard lattice $D_4$ in the Torquato--Stillinger (2008) conjecture. First, in every dimension $k \ge 2$, removing a periodic subconfiguration $P$ (a finite list of $a \ge 1$ translates of a full-rank lattice $L$) of density $d$ from a counting measure with open Fourier gap $(\rho, g)$ (that is, Fourier transform $\rho\delta_0$ on $\{|\xi| < g\}$) leaves residual density bounded below by an explicit integral $F(g/2)$ of sampling-matrix ranks over a reciprocal fundamental cell; equality forces every period of $P$ to extend to the entire configuration, and when $F(g/2)$ equals the volume of the ball of radius $g/2$ the inequality is strict, with a uniform positive excess depending only on $k$, $g$, and $\min_{m\in\mathbb{Z}_{\ge 0}}|1 - md/\rho|$ whenever $a = 1$ and $\rho/d$ is nonintegral. Second, in $\mathbb{R}^4$ at the unit Fourier gap $\widehat{X} = \frac{1}{2}\delta_0$ on $\{|\xi|<1\}$, $X$ is congruent to $D_4$ whenever it contains one translate of a full-rank lattice of covolume at most $6.006$ (past the covolume-$6$ one-third density threshold, where short-label triangles yield either a formal modulo-$3$ character assignment or a direct supporting-grid branch) or two translates of a common full-rank lattice of covolume at most $6.2$, with all remaining points arbitrary. Third, in a single affine three-plane inside a unit-gap configuration $X \subset \mathbb{R}^4$, if a contained section $Y$ has the induced three-dimensional Fourier gap $\widehat{Y} = \frac{1}{2}\delta_0$ on $\{|\xi|^2 < 3/4\}$ and contains a rank-three lattice translate of density at least $0.1591$ (improving the trace-bound threshold $1/2 - \pi\sqrt{3}/16$), then $Y$ is congruent to the three-dimensional checkerboard $D_3$ and $X$ to $D_4$. Fourth, in a single product window $D_R^E \times D_L^F$ of closed disks of radii $R, L$ in orthogonal two-planes $E, F \subset \mathbb{R}^4$, the normalized count of ordered pairs whose orthogonal $E$-projections $\pi_E$ differ by at most $\epsilon$ is asymptotically bounded by $1/(2\sqrt{3})$ as $R, L \to \infty$ and $\epsilon \downarrow 0$; a sufficiently small absolute deficit from this maximum at large radii forces congruence to $D_4$, and along a sequence of unit-gap configurations asymptotic equality holds if and only if eventually each configuration is congruent to $D_4$ and the sine of the largest principal angle from $F$ to a $60^\circ$ root plane $F_0$ of that checkerboard satisfies $(L/\epsilon)\min_{F_0}\|\pi_E|_{F_0}\| \le 1/2 + o(1)$. Each four-dimensional and section lattice criterion upgrades to a single large approximate lattice patch (with existential tolerances, allowing small omissions, a joint injection with small displacements, unrestricted extra points, and a separate total density count in three dimensions), while the projected-pair criterion uses one qualifying product window with large radii and near-maximal pair count directly; every local criterion gives the sharp uniform $(12+o(1))\delta$ bound on first and twenty-fourth squared neighbor distances at gap radius $1-\delta$, and yields high-density Gaussian comparison against $D_4$ (with periodic equality forcing congruence) for sufficiently broad kernels under exponential recurrence or one patch or window with a periodic population cap. The unrestricted high-density Gaussian comparison remains open.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/MZBKS.SNQLK}{mathpreprints.org/MZBKS.SNQLK} and \href{https://github.com/david44hello/paper_d4_sampling_equality_lattice_inclusion/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-30, 06:40 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25780678}{doi:10.5281/zenodo.25780678} (latest \href{https://doi.org/10.5281/zenodo.25780677}{25780677}) \textperiodcentered{} \href{https://github.com/david44hello/paper_d4_sampling_equality_lattice_inclusion/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_d4_sampling_equality_lattice_inclusion/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction and Main Results}
+
+\begin{table}[t]
+\centering
+\caption{Overview of the seven purely analytic parts in this paper (no periodicity or structural regularity assumed on residual points; all local patch/window tolerances are existential).}
+\label{tab:summary}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}c>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}@{}}
+\toprule
+Part & Ambient & Prescribed structure & Sharp / explicit threshold & Main conclusion \\
+\midrule
+1 & $\mathbb{R}^4$ & One lattice in $\mathbb{R}^4$, or 3-plane with induced gap & Covolume $\le 4$ (density $\ge 1/4$) & $D_4$ (and $D_3$ in 3-plane) + patches \\
+2 & $\mathbb{R}^4$ & One full lattice in $\mathbb{R}^4$ & Covolume $< 6$ (density $> 1/6$) & $D_4$ + fixed-margin patches \\
+3 & $\mathbb{R}^4$ & One full lattice in $\mathbb{R}^4$ & Covolume $\le 6$ (density $\ge 1/6$) & $D_4$ + patches at endpoint \\
+4 & $\mathbb{R}^4$ & 1 or 2 translates of 1 lattice & Covolume $\le 6.006$ (1), $\le 6.2$ (2) & $D_4$ + patches past covolume 6 \\
+5 & $\mathbb{R}^k$, $\mathbb{R}^4$ & One lattice; 3-plane section with induced gap & $d > \rho - |B(0,g/2)|$; section $d > \frac{1}{2}-\frac{\pi\sqrt{3}}{16}$ & Integral $\rho/d$; $D_3,D_4$ + patches \\
+6 & $\mathbb{R}^k$, $\mathbb{R}^4$ & Periodic subconfig.; 3-plane with induced gap & Rank-bound equality; $d \ge 0.1591$ & Periodic complement; $D_3,D_4$ \\
+7 & $\mathbb{R}^4$ & One orthogonal disk product & Pair count $\le \frac{1}{2\sqrt{3}}+o(1)$; scaled tilt $\le \frac{1}{2}+o(1)$ & $D_4$, root-plane angle, tubes + Gaussians \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The four-dimensional Gaussian crystallization conjecture of Torquato and Stillinger~\cite{TS2008} (see also Cohn and Kumar~\cite[p.~7]{CK2008} and Cohn, Kumar, and Sch\"urmann~\cite{CKS2009}) asks whether the checkerboard lattice
+\[
+  D_4 = \{x \in \mathbb{Z}^4 : x_1 + x_2 + x_3 + x_4 \in 2\mathbb{Z}\}
+\]
+of density $1/2$ minimizes the limiting Gaussian pair energy per particle among all locally finite configurations $X \subset \mathbb{R}^4$ of centered ball density $1/2$ at every Gaussian rate $a > 0$. Counting occurrences with multiplicity on centered balls $B_r$ of volume $|B_r|$ with $N_r = \#(X \cap B_r)$ satisfying $N_r/|B_r| \to 1/2$, the lower ordered pair energy per point is
+\[
+  E_a(X) = \liminf_{r\to\infty} N_r^{-1} \sum_{\substack{x,y \in X \cap B_r \\ x \neq y}} e^{-a|x-y|^2} \qquad (a > 0).
+\]
+Among full-rank lattices in $\mathbb{R}^4$, Luo and Wei~\cite{LuoWei2026} proved unique optimality of $D_4$ at every rate; among general locally finite configurations, the low-density (steep Gaussian) regime $a \ge a_0$ was settled in~\cite{Goel2026}. In the high-density limit $a \to 0^+$ (equivalently $T = \pi^2/a \to \infty$), our companion papers~\cite{GoelHighDensity2026,GoelGrids2026,GoelLocalSampling2026,GoelDeterminants2026,GoelSections2026} reduced high-density Gaussian comparison under local recurrence or periodic population caps to recognizing $D_4$ at the exact open unit Fourier gap ($\widehat{X} = \frac{1}{2}\delta_0$ on $\{|\xi| < 1\}$), establishing recognition across global stacks of layers, supporting grids, and single dense periodic sections where the entire section density is accounted for by one to three lattices or up to eleven translates.
+
+In the earlier saturated-section criteria of~\cite{GoelSections2026}, the prescribed lattice or finite periodic list had to account for the \emph{entire} density $1/2$ of the section. This paper removes that full-density requirement: in every result here, the remaining points outside the prescribed lattice, periodic pattern, or single projected-pair window are completely arbitrary, with no periodicity or structural regularity assumed on them. All proofs in this paper are purely analytic, with no new computer-assisted enumerations.
+
+Specifically, we build on the Fourier-gap reduction, minimum-one determinant bound, and character-kernel criterion of~\cite[Part~I, \S\S\,1, 6.3, 8.3, and (13)--(14)]{GoelHighDensity2026}, the one-ball rigidity, regular-ball stability, and exponential recurrence framework of~\cite[Part~II, \S\S\,I--II and V]{GoelHighDensity2026}, the supporting-grid theorem of~\cite[Part~XVI, Theorem~1]{GoelGrids2026} (which uses the four-dimensional sphere-packing input of K.~Li~\cite[Theorem~1.1(b,c)]{Li26v2}, while the separation argument inherited through~\cite{Goel2026} uses~\cite[Proposition~8.1]{Li26v1}), the local sampling and finite-mesh diffraction bounds of~\cite[Parts~1 and~16]{GoelLocalSampling2026} (comparing Part~5's nonstationary rank-integral bound with the reciprocal-cell and regularized-sampling precedents in~\cite[Parts~3, 18, and~19]{GoelLocalSampling2026} and~\cite[Parts~7 and~14]{GoelDeterminants2026}), the planar-projection method of~\cite[Part~6]{GoelDeterminants2026} (comparing Part~5's projected geometry and three-column equality with~\cite[Parts~5, 19, 20, 21, and~31]{GoelDeterminants2026}), and the single-section averaging, two-label width, cylinder-conditioning, and patch-transfer arguments of~\cite[Parts~1, 2, 5, and~8]{GoelSections2026}, together with the even integral lattice method of Cohn and Elkies~\cite[\S\,8]{CE2003} and OpenAI's sharp planar circle-packing Fourier certificate~\cite[Theorem~1.1, (5.5), and p.~24]{OpenAI2026}.
+
+\subsection*{Shared Notation and Conventions}
+
+Throughout this paper we use cycle frequencies with negative Fourier exponent $e^{-2\pi i x \cdot \xi}$, write $D_j = \{m \in \mathbb{Z}^j : \sum_{i=1}^j m_i \in 2\mathbb{Z}\}$ for the $j$-dimensional checkerboard lattice, and count all occurrences with multiplicity. A counting measure $Y$ on $\mathbb{R}^k$ has \emph{Fourier gap $(\rho, g)$} ($\rho, g > 0$) if it has uniformly bounded counts on unit balls and distributional Fourier transform $\widehat{Y} = \rho\delta_0$ on the open ball $B(0, g) = \{|\xi| < g\}$. In $\mathbb{R}^4$, the \emph{unit gap} means gap $(1/2, 1)$. For a configuration with multiplicity, the first and twenty-fourth squared neighbor distances at an occurrence $x$ mean the first and twenty-fourth smallest values of $|y - x|^2$ over all other occurrences $y \neq x$ (so coinciding occurrences contribute distance $0$). A \emph{periodic configuration} in $\mathbb{R}^4$ is a finite list of translates of a full-rank lattice.
+
+\subsection*{Summary of Main Results}
+
+The paper is organized into seven logically ordered, purely analytic parts so that each part depends only on preceding parts and the cited companion works. Table~\ref{tab:summary} summarizes the seven parts; we highlight the strongest theorems first.
+
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Sampling density equality forces a periodic complement in all dimensions $k \ge 2$ (Parts~\hyperref[part5]{5} and~\hyperref[part6]{6}).}
+  Let $Y$ be a counting measure in $\mathbb{R}^k$ ($k \ge 2$) with Fourier gap $(\rho, g)$ containing a periodic subconfiguration $P$ of $a \ge 1$ translates $t_j + L$ of a full-rank lattice $L$ of density $b$, with total density $d = ab$, reciprocal lattice $K = L^*$, bounded half-open fundamental cell $C$, and $R = g/2$. With $I_r(\xi) = \{v \in K : |\xi+v| < r\}$, $m_\xi = |I_R(\xi)|$, and sampling matrix $A(I)_{vw} = \mathbf{1}_{v=w} - (b/\rho)\sum_{j=1}^a e^{2\pi i (w-v)\cdot t_j}$ on $I$, the residual density satisfies $\rho - d \ge F(R) := \int_C \operatorname{rank} A(I_R(\xi))\,d\xi$. Equality holds if and only if $Y - P$ consists of distinct translates of $L$, each once, and for almost every $\xi$ the phase matrix on $I_R(\xi)$ over the residual representatives has full row rank; in particular, every period of $P$ extends to the entire configuration $Y$ (Part~\hyperref[part6]{6}, Theorem~1 and \S\,III; for $a=1$, the explicit trace bound $\rho - d \ge |B(0,R)| - |\{\xi \in C : m_\xi d = \rho\}|$ holds already for $k \ge 1$ in Part~\hyperref[part5]{5}, Theorem~1 and \S\,I). Whenever $F(R) = |B(0,R)|$ the bound is strict; for $a=1$ and nonintegral $\rho/d$ there is a uniform excess $\rho - d \ge |B(0,R)| + c$ with $c > 0$ depending only on $k, g$, and $\min_{m\in\mathbb{Z}_{\ge 0}}|1-md/\rho|$; and for $a \ge 2$ with $\rho - |B(0,R)| \le d < \rho$ and fixed $L, a, \rho, g$, the allowable relative shifts lie in a measure-zero union of trigonometric zero sets (Part~\hyperref[part6]{6}, Theorem~2).
+
+  \item \textbf{Contained four-dimensional lattices past one third of the density (Parts~\hyperref[part1]{1}--\hyperref[part4]{4}).}
+  A unit-gap counting measure $X$ in $\mathbb{R}^4$ is congruent to $D_4$ whenever it contains $m = 1$ translate of a full-rank lattice of covolume at most $6.006$, or $m = 2$ translates of a common full-rank lattice of covolume at most $6.2$, with the remaining points completely arbitrary (Part~\hyperref[part4]{4}, Theorem~1, building sequentially on covolume $\le 4$ in Part~\hyperref[part1]{1}, covolume $< 6$ in Part~\hyperref[part2]{2}, and the covolume-$6$ endpoint in Part~\hyperref[part3]{3}). Consequently, the contained lattice has covolume $2, 4$, or $6$.
+
+  \item \textbf{Contained rank-three lattices in one dense three-dimensional section (Parts~\hyperref[part1]{1}, \hyperref[part5]{5}, and~\hyperref[part6]{6}).}
+  Let $X$ in $\mathbb{R}^4$ have the unit gap $(1/2, 1)$ and contain in one affine three-plane a counting measure $Y$ with the induced three-dimensional Fourier gap $(1/2, \sqrt{3}/2)$ in plane coordinates. If $Y$ contains a translated rank-three lattice of density $d \ge 0.1591$ (improving successively from $d \ge 1/4$ in Part~\hyperref[part1]{1} and $d > 1/2 - \pi\sqrt{3}/16 \approx 0.1599$ in Part~\hyperref[part5]{5} to $d \ge 0.1591$ in Part~\hyperref[part6]{6}, Application), then $Y$ is congruent to $D_3$ and $X$ to $D_4$, and the lattice has covolume $2, 4$, or $6$. In particular, for any $m \ge 1$, a periodic list of $2m$ or $3m$ translates of a common rank-three lattice of covolume at most $4m$ or $6m$ (total list density at least $1/2$) in one three-plane in which $m$ representatives modulo the period lattice fill a coset of a subgroup of order $m$ forces $D_3$ and $D_4$ (Part~\hyperref[part1]{1}, \S\,I.4 and Part~\hyperref[part5]{5}, \S\,II.2).
+
+  \item \textbf{One-window projected pairs, sharp angular resolution, and tube coverings (Part~\hyperref[part7]{7}).}
+  For orthogonal two-planes $E, F \subset \mathbb{R}^4$, orthogonal projection $\pi_E$ onto $E$, closed disks $D_R^E \subset E$ and $D_L^F \subset F$ of radii $R, L$, and a translate $C$ of $D_R^E \times D_L^F$, define the normalized ordered close-pair count
+  \[
+    Q_\epsilon(X, C) = \frac{\#\{(p,p') \in (X \cap C)^2 : |\pi_E(p-p')| \le \epsilon\}}{|D_R|\,|D_L|^2}
+  \]
+  (including identical occurrences). Uniformly at the unit gap, $Q_\epsilon(X, C) \le 1/(2\sqrt{3}) + o(1)$ as $R, L \to \infty$ and $\epsilon \downarrow 0$. There exist absolute constants $R_0, \epsilon_0, \eta > 0$ such that a single qualifying window with $R, L \ge R_0$ and $Q_{\epsilon_0}(X, C) \ge 1/(2\sqrt{3}) - \eta$ forces congruence to $D_4$ (Part~\hyperref[part7]{7}, Theorem~1). Along any sequence at the unit gap with $R, L \to \infty$ and $\epsilon \downarrow 0$, we have $Q_\epsilon \to 1/(2\sqrt{3})$ if and only if eventually each configuration is congruent to $D_4$ and $(L/\epsilon)\min_{F_0}\|\pi_E|_{F_0}\| \le 1/2 + o(1)$, where $F_0$ ranges over planes spanned by two shortest nonzero difference vectors (roots) of that checkerboard making angle $60^\circ$ and $\|\pi_E|_{F_0}\|$ is the sine of the largest principal angle between $F$ and $F_0$ (Part~\hyperref[part7]{7}, Theorem~2). Covering at least $(1/2-\tau)|D_R|\,|D_L|$ occurrences in one window ($R, L \ge R_0$) by at most $(\sqrt{3}/2+\tau)|D_R|$ tubes of radius $\epsilon_0/2$ parallel to $F$ (for a sufficiently small fixed $\tau > 0$) suffices without any local upper bound on the number of tubes (Part~\hyperref[part7]{7}, \S\,III.3).
+
+  \item \textbf{Local approximate-patch and window rigidity, sharp neighbor stability, and broad Gaussian comparison (Parts~\hyperref[part1]{1}--\hyperref[part7]{7}).}
+  Every four-dimensional and three-plane lattice criterion in Parts~\hyperref[part1]{1}--\hyperref[part6]{6} upgrades to a single large approximate lattice patch with existential tolerances (requiring the lattice count before omissions, plus a separate total section density count in three dimensions, and one joint injection after omitting a small fraction), whereas Part~\hyperref[part7]{7} uses a single qualifying product window directly via its pair count and both lower size bounds $R, L \ge R_0$ (with no omission/injection hypothesis); no Gaussian energy comparison assumes a Fourier gap on the competitor. At gap radius $1-\delta$ ($\delta \downarrow 0$), one patch or window forces the sharp uniform $(12+o(1))\delta$ bound on deviations of the first and twenty-fourth squared neighbor distances from $2$. At centered ball density $1/2$, there exist absolute constants $\kappa, T_0 > 0$ such that for all $a > 0$ with $T = \pi^2/a \ge T_0$ and $S = \exp(\kappa T)$, having one patch or window in every four-ball of radius $S$, or periodicity with at most $S$ sites per period cell and one patch or window, implies $E_a(X) \ge E_a(D_4)$, with periodic equality forcing congruence to $D_4$. The unrestricted high-density Gaussian comparison remains open.
+\end{enumerate}
+
+\section{Idea of the Proof}
+
+All seven parts share a single strategy: extract exact or quantitative reciprocal-phase structure on an arbitrary residual measure without assuming periodicity outside the prescribed object, then feed compactness on the translation hull into the one-ball rigidity and local discrepancy detection framework of~\cite[Part~II]{GoelHighDensity2026} and~\cite[Part~1, \S\,IV]{GoelSections2026}.
+
+\paragraph{1. Localized sign and cube-root forcing on an arbitrary remainder (Parts~\hyperref[part1]{1}--\hyperref[part3]{3}).}
+Testing $X - L$ against translates of a nonnegative Schwartz probability density with small Fourier support around zero localizes Poisson summation to every individual residual site. At covolume $4$ (density $1/4$, Part~\hyperref[part1]{1}), the triangle inequality saturates and forces phase $-1$ at every short reciprocal vector on every residual site, so the four-dimensional minimum-one determinant bound~\cite[Part~I, \S\,6.3]{GoelHighDensity2026} and an explicit coset check identify $X$ with $D_4$ (while in a three-plane two independent constant labels $2s$ and $s-q$ span squared area below $1$, below the threshold of~\cite[Part~5, \S\,III.1]{GoelSections2026}). On the open interval $4 < \operatorname{covol}(L) < 6$ (Part~\hyperref[part2]{2}), short triangles are forbidden by $L^2$ mass; the only obstruction to a modulo-$2$ sign character is a five-pair parity circuit of short vectors summing to zero, whose phase bound $d \le 1/\sqrt{20}$ contradicts a four-dimensional ball-overlap inclusion-exclusion lower bound $d > 3\pi^2/128$. At the attainable endpoint $\operatorname{covol}(L) = 6$ (Part~\hyperref[part3]{3}), every short triangle forces primitive cube roots on $X - L$; projecting orthogonally to a shortest reciprocal vector $s$ builds a linked subgroup $H$ where phases are fixed powers of $\chi_s$, and completing the assignment in the remaining rank-$1$ or rank-$2$ quotient either produces a formal homomorphism $K \to \mathbb{F}_3$ (giving at most two $D_4/\sqrt{2}$ kernels and a supporting grid of density at most $3/2$, settled by~\cite[Part~XVI, Theorem~1]{GoelGrids2026}) or yields a direct supporting grid of density at most $1$.
+
+\paragraph{2. Quantitative perturbation past covolume six (Part~\hyperref[part4]{4}).}
+For lattice covolume $6 < V \le 6.006$ (one translate) or $6 < V \le 6.2$ (two translates of a common lattice), exact cube-root equations relax to small $L^2$ errors on short triangles (or direct shift-phase bounds for two translates). For one translate, subtracting a real linear functional on $\operatorname{span}(H)$ chosen at each sampled site produces corrected random phases taking exact cube roots on $H$ with controlled real-part expectations outside $H$; for two translates, a single real linear correction is applied directly to the given relative shift phase. In the hardest rank-one case (where the linked projection span $W$ has dimension $r = 1$), four reduced-basis quotient directions yield at most two forbidden values each; a shared combinatorial case split over $\mathbb{F}_3$, together with a geometric obstruction showing that two forced diagonals cannot leave both axes trivial, constructs a forbidden-free character $K \to \mathbb{F}_3$ whose kernel contradicts the minimum-one determinant bound.
+
+\paragraph{3. General sampling rank integral, boundary growth, and nearly opposite annuli (Parts~\hyperref[part5]{5}--\hyperref[part6]{6}).}
+On $L^2(B(0, g/2))$ the residual sampling Gram operator decomposes fiberwise modulo $K = L^*$ into finite sampling matrices $A_\xi$ (or $A(I)$ for multiple translates $P$). For one contained lattice, evaluating the range-inverse test at each residual site and integrating against a localized Schwartz probability density yields the rank-integral bound $\rho - d \ge F(g/2)$ (Part~\hyperref[part5]{5}, \S\,I), which already reduces a three-plane section lattice of density $d > 1/2 - \pi\sqrt{3}/16$ to covolumes $2, 4$, or $6$ (Part~\hyperref[part5]{5}, \S\,II). Passing to large lattice boxes $Q_N$ and a discrete diffraction limit (Part~\hyperref[part6]{6}, \S\S\,I--II), enlarging the frequency ball from $R = g/2$ to $R+s$ incurs normalized squared Hilbert--Schmidt cap-overlap error $O(s^{(k+1)/2})$ while a generic rank jump across the sphere adds linear volume $\ge c s$ ($k \ge 2$). At equality $F(R) = \rho - d$, generic-direction phase relations push any off-lattice frequency of the residual transform strictly inward, forcing every period of $P$ to extend to $Y$ (Part~\hyperref[part6]{6}, \S\,III). In three dimensions, trimming $B(0, R+s)$ to keep one representative per $K$-class in the thin shell $R-s < |x| < R+s$ isolates nearly opposite annular interactions, reducing the kernel-rank loss by a factor of nearly one half ($2/1.99^2$) and pushing the section lattice density threshold down to $0.1591$ (Part~\hyperref[part6]{6}, \S\,V).
+
+\paragraph{4. One-window projected pairs and root-plane angular resolution (Part~\hyperref[part7]{7}).}
+Averaging $X$ jointly with its normalized $E$-projection measure over $D_R^E \times D_L^F$ yields a stationary pair $(X_*, \sigma)$ with conditional mean $\sigma(dy)\,dx$, so the mean autocorrelation of $\sigma$ inherits the unit planar Fourier gap. Applying OpenAI's sharp planar circle-packing certificate~\cite{OpenAI2026} bounds the ordered close-pair count $Q_\epsilon$ (which includes identical occurrences, whereas the Gaussian energy excludes them) by $1/(2\sqrt{3}) + o(1)$ and forces equality to place $\operatorname{supp}(\sigma)$ in a triangular lattice of minimum $2/\sqrt{3}$ via Cohn--Elkies~\cite[\S\,8]{CE2003}, whence~\cite[Part~6, \S\S\,3--5]{GoelDeterminants2026} forces $D_4$. On a rigid $D_4$, counting translates of close-pair vectors along a root bounds the tilt scale, and fiberwise uniform integration over the unit disk identifies the exact limiting pair fraction, giving the sharp angular criterion $(L/\epsilon)\min_{F_0}\|\pi_E|_{F_0}\| \le 1/2 + o(1)$.
+
+\paragraph{5. Approximate-patch compactness, extremal windows, and Gaussian transfer (Parts~\hyperref[part1]{1}--\hyperref[part7]{7}).}
+For the lattice patches of Parts~\hyperref[part1]{1}--\hyperref[part6]{6}, bounded unit counts and joint injectivity prevent lattice collapse to a proper subspace, supplying bounded independent periods, Voronoi covolume control, and convergence of uniformly centered translates to an exact-gap limit containing the full lattice (in three dimensions, the squared-sinc test forces integer heights and recovers the induced gap $(1/2, \sqrt{3}/2)$ on the zero layer). For the projected-pair windows of Part~\hyperref[part7]{7}, the stationary projected measure and extremal window argument of \S\,I supplies the limiting checkerboard directly from the pair count and both lower size bounds without omissions or injections. In every part, compactness then supplies a regular ball at shrinking gaps $1-\delta$ and the extra discrepancy detection event of~\cite[Part~1, \S\,IV.3]{GoelSections2026}, which together with near-unit dilation buffers yields the sharp $(12+o(1))\delta$ stability and high-density Gaussian comparison.
+
+
+\section{Part 1: Half the Density on a Contained Lattice in Four Dimensions or One Dense Section}\label{part1}
+
+\subsection*{Statements}
+
+Use cycle frequencies and negative Fourier exponent. Let $D_j$ be the lattice of integer vectors with even sum in dimension $j$. Count occurrences with multiplicity. A unit gap means uniformly bounded masses on unit balls and transform $\tfrac12\delta_0$ on the open unit ball.
+
+\textbf{Theorem 1.} Let $X$ be a counting measure in four-space with the unit gap. If $X$ contains a translate of a full-rank lattice of covolume at most four, then $X$ is congruent to $D_4$. Alternatively, suppose $X$ contains a counting measure $Y$ in an affine three-plane with transform $\tfrac12\delta_0$ on the open three-ball of squared radius $3/4$ in plane coordinates. If $Y$ contains a translated rank-three lattice of covolume at most four in the plane, then $Y$ is congruent to $D_3$ and $X$ to $D_4$.
+
+\textbf{Theorem 2.} There are absolute $R,\eta,\epsilon,\kappa,T_0>0$ with the following properties. In a ball of radius at least $R$ in an affine $k$-plane, $k=3,4$, take all occurrences there of a translated rank-$k$ lattice in the plane. Require their number to be at least $(1/4-\eta)$ times the $k$-volume. For $k=3$ include arbitrary additional occurrences in the ball as necessary to reach a total of at least $(1/2-\eta)$ times its volume. After omitting at most a fraction $\eta$ of the total, require one joint injection into the configuration with displacements at most $\epsilon$. Extra points of the configuration are unrestricted. Call this a patch.
+
+\begin{itemize}
+\item Suppose a counting measure has uniformly bounded masses on unit balls, one patch and transform $\tfrac12\delta_0$ on the open ball of radius $1-\delta$, $0\le\delta<1$. At $\delta=0$ it is congruent to $D_4$. As $\delta\downarrow0$ its first and twenty-fourth squared neighbor distances at every site differ from two by at most $(12+o(1))\delta$ uniformly. The coefficient is sharp.
+\item At centered density one half put $T=\pi^2/a\ge T_0$, $a>0$, and $S=\exp(\kappa T)$. Require a patch ball in every four-ball of radius $S$, or periodicity with at most $S$ sites in a full period cell and one patch. The lower limiting energy per point for $\exp(-a|x-y|^2)$ is at least that of $D_4$. Use ordered pairs of distinct occurrences in the same growing centered ball, dividing by its population before taking the lower limit. Periodic equality requires congruence.
+\end{itemize}
+
+Patch data may vary.
+
+\subsection*{I. Exact recognition}
+
+In the full-space case we combine a localization argument with the lattice character criterion of \cite[Part~I, \S\,8.3]{GoelHighDensity2026}. In a three-plane we use the two-label criterion of \cite[Part~5, \S\,III.1]{GoelSections2026}. The localization will apply to the individual residual sites, without any regularity assumptions on their positions.
+
+\paragraph{1. Localization.}
+
+Translate the given lattice through zero and denote it by $L$. In the energy statement configurations are locally finite counting measures. Write $Y=X$ in the first case, $\rho=1/2$, $g=1$ or $\sqrt3/2$ respectively, $K=L^*$ and $d=1/\operatorname{covol}(L)\ge1/4$. A short vector is a nonzero member of $K$ of length below $g$.
+
+Take a nonnegative Schwartz probability density $f$ with transform supported in a sufficiently small ball about zero and $f(0)>0$. This is obtained by a normalized squared modulus. Every translate of $f$ integrates to $\rho$ on $Y$ and $d$ on $L$ by the transform and Poisson summation. For a given short $v$ choose the support so small that modulation by $v$ still stays inside the gap and avoids the origin. Thus each such translate weighted by $\exp(2\pi i v\cdot x)$ integrates to zero on $Y$ and $d$ on $L$. On $Y-L$ this gives $d\le\rho-d$, forcing $d=1/4$. Equality in the triangle inequality, centering the test at any prescribed residual site, forces phase $-1$ there for every short vector.
+
+If there are no shorts, $Y-L$ has transform $(\rho-d)\delta_0$ on the open gap. A site would force $\rho-d$ at least the volume of the ball of radius $g/2$, by testing the squared modulus of the inverse Fourier transform of a smooth approximation to its indicator centered at the site. Indeed the one-site contribution tends to volume squared and the integral to volume. In the two cases the volumes $\pi^2/32,\pi\sqrt3/16$ both exceed $1/4$. Thus $Y=L$. Apply \cite[Part~I, \S\,6.3]{GoelHighDensity2026} in four dimensions, \cite[Part~1, Theorem~1]{GoelSections2026} in three.
+
+\paragraph{2. Four dimensions.}
+
+Assume there are shorts. We give the details of \cite[Part~I, \S\,8.3]{GoelHighDensity2026}, first bullet, including a direct check of the other coset. The shorts generate the primitive subgroup $K\cap V$ in their real span $V$. To see this take independent shorts spanning $V$. Independently round the coefficients in their basis of any point of $K\cap V$ to adjacent integers with the correct expectations. The expected squared length of the residual is at most one fourth the sum of the squared lengths, strictly below one. Some residual is zero or short.
+
+A residual site exists since $\rho>d$. Its character on $K\cap V$ has values in $\{1,-1\}$ by generation and takes value $-1$ at all shorts. Extend this sign to $K$ by completing a basis of the primitive subgroup. Its kernel $N$ has index two, covolume $1/2$ and minimum at least one. Thus by \cite[Part~I, \S\,6.3]{GoelHighDensity2026} it is isometric to $D_4/\sqrt2$.
+
+The other coset of $N$ in $K$ contains four independent shorts. Indeed after scaling by $\sqrt2$ this coset is $v/2+D_4$ for $v\in D_4\setminus 2D_4$. We need length strictly below $\sqrt2$.
+\begin{itemize}
+\item If $v$ is all even, take the four unit coordinate vectors since $v/2$ has odd coordinate sum.
+\item If all four coordinates are odd, use the vectors with entries $\pm1/2$ in the appropriate parity class of sign choices. They span four-space since their second-moment matrix is a positive multiple of the identity by pairwise independent signs.
+\item For two odd coordinates put them first. Choose $(a,b,0,0)$ in the coset with $|a|=|b|=1/2$ by choosing signs to correct parity. The coset also contains $(-a,b,\pm1,0)$ and $(-a,b,0,\pm1)$, all of square $3/2$. Together these vectors span four-space.
+\end{itemize}
+
+Hence $V$ is the whole space. Every residual site induces this very sign on all of $K$. The full configuration is supported on $N^*$, which is $D_4$ up to isometry. Indeed $N^*$ is isometric to $D_4$ by the two normalized order-two Hadamard blocks of \cite[Part~I, \S\,1]{GoelHighDensity2026}. The comb on $N^*$ has the prescribed transform on the gap. Their difference has $N$-periodic transform, vanishing on the open unit ball. Since $D_4$ has covering radius one by nearest-integer rounding with parity correction, the lattice $N$ (isometric to $D_4/\sqrt2$) has covering radius at most $1/\sqrt2 < 1$, so translates of the open unit ball by $N$ cover space. For the rounding bound, if the nearest integer vector has wrong parity, correct on a coordinate with largest error $t\le1/2$. The squared distance is at most $4t^2+1-2t\le1$. The periodic transform consequently vanishes everywhere, so $X$ equals this comb.
+
+\paragraph{3. Three dimensions.}
+
+Assume again there are shorts, so $K$ has covolume $1/4$. Each short $v$ makes $2v$ constant on $Y$, and two shorts $v,u$ make $v-u$ constant. Choose a shortest vector $s$ in $K$ and put $a=|s|$. Project $K$ perpendicularly to $s$, obtaining a lattice of area $1/(4a)$ by primitivity. Its shortest nonzero vector has squared length at most $1/(2\sqrt3\,a)$ by planar reduction. Lift to $q$ with axial part of size at most $a/2$. Then
+\[
+a^2\le |q|^2\le \frac1{2\sqrt3\,a}+\frac{a^2}4 .
+\]
+Thus $a^3\le2/(3\sqrt3)$ and $a<\sqrt3/2$. A nonzero constant label gives a period of the Fourier transform of $Y$, so its length is at least the induced gap radius $\sqrt3/2$; since $2s$ is constant, $a\ge\sqrt3/4$. The upper bound on $|q|^2$ is convex between these endpoints. At $\sqrt3/4$ it is $2/3+3/64<3/4$ and at $\sqrt3/2$ it is $1/3+3/16<3/4$. Thus $q$ is short too.
+
+The two independent constant labels $2s,s-q$ span squared area
+\[
+4 |s\wedge q|^2\le 2a/\sqrt3 <1.
+\]
+Apply \cite[Part~5, \S\,III.1]{GoelSections2026}, which uses the ambient unit gap for the width estimate and the induced section gap for the reduction, with its threshold $25/16$. This proves the claim.
+
+\paragraph{4. A periodic section of arbitrary population.}
+
+For example suppose the unit-gap configuration contains in a three-plane a list of $2m$ translates of a common rank-three lattice of covolume at most $4m$. The argument of \cite[Part~2, \S\,I.1]{GoelSections2026} (using the averaging and subtraction of \cite[Part~1, \S\,II.1]{GoelSections2026}) gives equality and the required transform in that plane by Poisson summation. If some $m$ of the representatives modulo the periods fill a translated subgroup of order $m$, the corresponding sublist forms a lattice translate of covolume four. Theorem 1 applies at every $m\ge1$. No subgroup condition on the other $m$ representatives is needed.
+
+\subsection*{II. Approximate inclusion}
+
+We adapt the disk argument of \cite[Part~5, \S\,IV]{GoelSections2026}. The main point is that in three dimensions the prescribed arbitrary occurrences supply the additional density for the induced gap. The lattice part need only survive in the limit at density at least one quarter.
+
+\paragraph{1. Compactness of the lattice.}
+
+Consider a sequence of patches with radii $r_j\to\infty$ and both tolerances tending to zero. Fix the dimension $k$ by passage to a subsequence and denote the volumes by $V_j$. Assume unit counts of the configurations are bounded by $K$ at every center in the patch balls. This will hold in both applications below. Retain the matched \textbf{source} occurrences before displacement. Any half-unit ball centered in the patch ball contains at most $K$ of them for large $j$, by joint injectivity. Thus there are $O(KV_j)$ matched sources and also $O(KV_j)$ sources in total since the omitted fraction tends to zero. In particular only $o(V_j)$ lattice occurrences were omitted.
+
+The lattices have $k$ independent periods of bounded length. Indeed take any fixed $T\ge1$. If there are no $k$ independent periods of length at most $2T$, points of the lattice in any radius-$T$ ball lie in a translate of a proper subspace by taking differences. Choosing a maximal half-unit separated subset among its matched points in the patch covers those matched points by $O(T^{k-1})$ half-unit balls centered at such points. Cover the patch by $O((r_j/T)^k)$ balls of radius $T$ for $r_j\ge T$. This bounds the matched lattice count by $O(KV_j/T)$ with constants independent of $T$. A sufficiently large fixed $T$ contradicts the asymptotic lower bound $(1/4-o(1))V_j$ if the failure persists.
+
+Consequently the lattices have uniformly bounded covering radii by rounding along independent periods. Their covolumes are bounded below. Indeed the Voronoi cells about the lattice sites in a patch cover the concentric ball with radius reduced by the covering radius. The count cap on the total number of sources thus gives this lower bound. The cells also lie inside the concentrically enlarged ball. The lattice density times $V_j$ therefore equals the original lattice count up to $O(r_j^{k-1})$. In particular the limiting lower density of these lattices is at least one quarter.
+
+Take a convergent subsequence of planes in direction and choose coordinates by converging orthogonal frames. The lattices admit convergent bases after subselection. For example the bounded independent periods generate sublattices of bounded index, since their volume is bounded above and the full covolume bounded below. Pass to convergent independent generators, whose limits are independent by the same volume bound. At fixed index the coordinate superlattice lies in a fixed finite denominator grid, so it can be fixed after subselection. This proves the assertion.
+
+\paragraph{2. Obtaining the exact hypothesis.}
+
+Assume also uniform polynomial bounds for configuration counts in balls about any patch center, and that every subsequential vague limit after translating any such centers to zero is a counting measure with the unit gap. Translate by a uniformly chosen center in the patch ball. Take a subsequential joint limiting law of the translated configurations, matched sources and full translated lattices. This is possible by local count bounds, the lattice compactness and reducing offsets to a bounded cell. A bounded neighborhood of the center encounters the boundary with probability tending to zero. The same holds for any omitted lattice point, since each omitted point excludes only bounded volume for a fixed neighborhood and there are $o(V_j)$ omissions.
+
+Thus almost surely the limiting configuration $X$ contains the limiting matched source measure $Y$, by joint injectivity and vanishing displacements, and $Y$ contains the whole limiting lattice translate. One can first restrict to each fixed bounded neighborhood and then take a countable exhaustion. The limiting lattice has covolume at most four. If $k=4$, the first assertion of Theorem 1 applies immediately.
+
+If $k=3$, the limiting pair is stationary under translations along the limiting three-plane. Indeed bounded translations of the uniform center within the approximating plane change its law in total variation by a quantity tending to zero. Approximate any fixed limiting tangential translation by these. In tangential and normal coordinates we obtain
+\[
+\mathbb E X=dx\otimes\nu,\qquad
+              \mathbb E Y=w\,dx\otimes\delta_0,\qquad w\ge1/2 ,
+\]
+where $dx$ is three-dimensional Lebesgue measure. To see the inequality, average a nonnegative compactly supported continuous radial function of tangential integral one on the sources. Each matched source away from the boundary contributes $1/V_j$. The fixed-width boundary region contains $O(Kr_j^2)$ matched sources. Thus the asserted lower bound follows by the total count and passage to the limit, as the test integrals are bounded.
+
+Now apply \cite[Part~5, \S\,IV.1]{GoelSections2026}. The normal measure $\nu$ has transform $\tfrac12\delta_0$ on $(-1,1)$ by the gap, with passage to the expectation justified by the polynomial bounds. Its atom at zero is at least $w$. Testing by the square of the normalized sinc gives an upper bound of one half by approximation from inside the frequency interval, as in \cite[Part~1, \S\,II.1]{GoelSections2026}. The atom at zero consumes the whole integral, so $w=1/2$ and $\nu$ is supported on the integers. Almost surely $X$ therefore lies on integer heights and its zero layer is precisely $Y$, by applying expectation to the nonnegative remainder on a countable cover.
+
+Testing the horizontal transform inside the open ball of squared radius $3/4$ leaves a one-periodic distribution of the vertical frequency, known by the unit gap on an interval of length greater than one. Reading its zeroth coefficient gives $\widehat Y=\tfrac12\delta_0$ there, as in \cite[Part~5, \S\,I]{GoelSections2026}. The second assertion of Theorem 1 applies. In either dimension the limiting law is supported on checkerboards. In particular some subsequence of actual translates about patch centers converges to a checkerboard, by choosing successively smaller neighborhoods of a point of the support of the limiting law.
+
+\paragraph{3. Consequences.}
+
+For the first assertion of Theorem 2 take gaps tending to the unit gap. The positive test of \cite[Part~II, \S\,I]{GoelHighDensity2026} gives uniform unit counts once the gap radii are at least one half. Any translated subsequential limit has the unit gap by testing compactly inside in frequency. Thus some fixed patch parameters and sufficiently small gap deficit force a regular ball as in \cite[Part~II, \S\,V]{GoelHighDensity2026}. Otherwise the procedure above gives convergence to a checkerboard while no such ball occurs, impossible by matching on a sufficiently large fixed ball avoiding boundary sites. Apply \cite[Part~II, \S\S\,II and V]{GoelHighDensity2026} for exact recognition and the uniform first-order estimate. The volume-preserving stretches of \cite[Part~II, \S\,I]{GoelHighDensity2026} qualify with $k=4$ since they are lattices of density one half, so sharpness persists.
+
+For the Gaussian comparison we verify the extra test of \cite[Part~1, \S\,IV.3]{GoelSections2026}. Keep both original detection events and marks in \cite[Part~II, \S\,V]{GoelHighDensity2026}. Some enlargement of the finite family of tests there and reduction of its positive threshold ensure that a patch ball for suitable fixed parameters contains a marked center or has a detected discrepancy within distance two of the ball. Otherwise exhaust a determining family while keeping the positive test, let thresholds and tolerances tend to zero and radii tend to infinity, with no mark on the patch balls and discrepancy below threshold throughout the indicated neighborhoods. The positive test gives a uniform cap on unit counts at patch centers and polynomial count bounds in the distance from each center as in \cite[Part~5, \S\,IV.1]{GoelSections2026}. Every translated limit about such centers has the unit gap since all determining convolutions converge on fixed neighborhoods of zero, and their limits identify the restricted Fourier transform as in \cite[Part~II, \S\,V]{GoelHighDensity2026}. The unit gap gives uniform unit counts for the limit by the positive test at arbitrary translates. Sections 1--2 now give convergence to a checkerboard along suitable centers, forcing a mark eventually. This proves the extra test.
+
+Apply \cite[Part~1, \S\,IV.4]{GoelSections2026} with both patch dimensions allowed, using the smaller tolerances and larger radius required between the two tests. For recurrence the original detected point or marked point is within $S+2$ of the chosen bad center, while in the copied regions under near-unit dilation the corresponding distance is bounded by $2S+2$ (as in \cite[Part~1, \S\,IV.4]{GoelSections2026}). The path to a mark gives an original detection. As there the union bound uses $O((1+S)^4)$ grid points, with $4\kappa$ below the discrepancy exponent. For periodic configurations with the population bound a single detection anywhere suffices. In the copying argument for general configurations at fixed kernel parameter, a copied ball and all its matches remain inside the copy away from the seam and padding regions. Under common dilation by $u$ close to one, the lattice count per volume and the total count per volume both scale by $u^{-k}$, the omitted fraction is unchanged, and radii and displacements scale by $u$. Thus all internal thresholds hold by choosing the external tolerances smaller and the external minimum radius larger. This proves the two comparisons and the stated periodic equality conclusion.
+
+\section{Part 2: Strict Density Above One Third in Four Dimensions via Five Opposite Pairs}\label{part2}
+
+\subsection*{Statements}
+
+Use negative Fourier exponent in cycles. The checkerboard $D_4$ consists of integer vectors in four dimensions with even coordinate sum. Count occurrences with multiplicity. A unit gap means uniformly bounded counts on unit balls and Fourier transform $\tfrac12\delta_0$ on the open unit ball.
+
+\textbf{Theorem 1.} Suppose a counting measure in four-space with the unit gap contains a translate of a full-rank lattice of covolume strictly less than six. Then it is congruent to $D_4$. In particular the contained lattice has covolume two or four.
+
+\textbf{Theorem 2.} Fix $0<\tau<1/3$. There are positive $R,\eta,\epsilon,\kappa,T_0$ depending on $\tau$ as follows. In a four-ball of radius at least $R$ take all points there of a full-rank lattice translate. Require their number to be at least $(1/6+\tau)$ times the volume. After omitting at most a fraction $\eta$, require an injection of the remaining points into the configuration moving each by at most $\epsilon$. Other points are unrestricted. Call this a patch.
+
+\begin{itemize}
+\item Suppose a counting measure has uniformly bounded counts on unit balls, one patch and transform $\tfrac12\delta_0$ on the open ball of radius $1-\delta$, $0\le\delta<1$. It is congruent to $D_4$ at $\delta=0$. As $\delta\downarrow0$ the first and twenty-fourth squared neighbor distances differ from two by at most $(12+o(1))\delta$ uniformly at all sites. The coefficient is sharp.
+\item For a locally finite configuration of centered density one half put $T=\pi^2/a\ge T_0$, $a>0$, and $S=\exp(\kappa T)$. Require a patch ball in every four-ball of radius $S$, or a periodic configuration with at most $S$ sites in a full period cell and one patch. The lower limiting energy per point for $\exp(-a|x-y|^2)$ is at least that of $D_4$. Use ordered pairs of distinct occurrences in the same growing centered ball and divide by its population before taking the lower limit. Periodic equality requires congruence.
+\end{itemize}
+
+Patch data may vary. The endpoint of covolume six is settled in Part~3 below (and extended past six in Part~4).
+
+\subsection*{I. A possible obstruction to the sign criterion}
+
+Let $X$ be the given counting measure and $L$ the contained lattice translate. By Part~1, Theorem~1, covolume at most four suffices. We show that a covolume in the open interval $(4,6)$ is impossible. We use the minimum-one determinant bound of \cite[Part~I, \S\,6.3]{GoelHighDensity2026}. It states that every four-lattice of minimum length at least one has covolume at least one half.
+
+\paragraph{1. No triangles.}
+
+Translate $L$ through the origin. Write $K=L^*$ of covolume $d$ with $1/6<d<1/4$, and call vectors of $K$ short when nonzero of length strictly below one. For a nonnegative Schwartz probability density $f$ with sufficiently small Fourier support around zero as in Part~1, \S\,I, the integral on $X$ is $1/2$, and that on $L$ is $d$. On $X$ every specified finite list of short phases has weighted mean zero by the gap, choosing the support small enough. Hence no three distinct labels have all their differences short. Otherwise the integral of the squared modulus of the sum of their three phases against $fX$ is $3/2$, but already $9d>3/2$ on $L$.
+
+In particular all nonzero vectors have length at least $1/2$. No short vector represents zero in $K/2K$. Two distinct short pairs cannot represent the same class. Otherwise $(u+v)/2,(u-v)/2$ are nonzero with sum of squares below one and sum $u$ short, impossible.
+
+No three short classes sum to zero modulo two. Otherwise take representatives $u,v,w$ and the four half sums up to overall sign. They are lattice vectors and none vanishes by the absence of triangles. Any two, up to signs, differ by one of $u,v,w$, so at most one has length below one. Their squared lengths sum to $|u|^2+|v|^2+|w|^2<3$, impossible.
+
+\paragraph{2. The only possible obstruction.}
+
+If a linear functional on $K/2K$ takes value one on all short classes, its kernel in $K$ has covolume at most $2d<1/2$ and minimum at least one, contrary to \cite[Part~I, \S\,6.3]{GoelHighDensity2026}. Thus some odd subset of short classes sums to zero. Indeed in the absence of such a subset, parity of the number of summands gives a well-defined functional on their span, which extends to the entire space. A smallest such subset is a circuit since removing any proper dependent subset of even size gives a smaller one and an odd one already contradicts minimality. It has at most five members by dimension, hence exactly five by \S\,1. Four form a basis over the two-element field and the fifth is their sum. All ten remaining nonzero classes are pair sums of distinct members of the five, hence are forbidden by \S\,1. Thus there are exactly five short pairs. Write $x_i$ for representatives.
+
+Every four representatives actually form an integral basis of $K$. They are independent modulo two so generate a sublattice of odd index. Every nontrivial coset of that sublattice contains a short vector by independent rounding as in \cite[Part~I, \S\,8.3]{GoelHighDensity2026}. In coordinates relative to the four representatives, round each coefficient independently to adjacent integers with the given mean. The expected squared residual is bounded by one fourth the sum of the four squared lengths, strictly below one. Only the fifth pair is available outside. The index is thus one or three.
+
+Suppose four have index three and write the remaining $x_5$ in their basis as $\sum_{j=1}^4 k_j x_j/3$. By replacing one basis column at a time, the absolute values $|k_j|$ are the indices of the other four-element sublattices, hence one or three. Let $l$ be the number equal to one. If all four coefficients were divisible by three, then $x_5$ would also lie in the index-three sublattice, leaving both nonzero cosets with no short representative; hence $1\le l\le4$. Independently round the coordinates of $x_5$ to adjacent integers preserving their expectations. The expected squared residual is $(2/9)\sum_{|k_j|=1}|x_j|^2<2l/9$. If $l<4$, an integral coordinate $\pm1$ is unchanged, so the residual cannot equal $x_5$. It cannot equal $-x_5$ either, since that lies in the other nonzero coset. Thus its length is at least one, a contradiction. If $l=4$, the absence of triangles gives
+\[
+2|\langle x_5,x_j\rangle|\le |x_5|^2+|x_j|^2-1< |x_5|^2 .
+\]
+Taking the inner product of $3x_5=\sum k_jx_j$ with $x_5$ now gives $3|x_5|^2<2|x_5|^2$, impossible.
+
+Consequently the relation among the five has all coefficients $\pm1$. Choose signs so $\sum_i x_i=0$.
+
+\subsection*{II. Incompatible covolume bounds}
+
+\paragraph{1. The phase bound.}
+
+The five phases have product one pointwise. Their real parts have sum at least $-5c$, where $c=\cos(\pi/5)=(1+\sqrt5)/4$. Indeed write each as $-\exp(i t_j)$ with $|t_j|\le\pi$. Then $\sum|t_j|\ge\pi$. Decrease these absolute angles to sum exactly $\pi$, increasing the sum of their cosines. Repeatedly averaging the largest and smallest never decreases that sum by the cosine addition formula since each such pair sums to at most $\pi$. This converges to all angles $\pi/5$, since the decrease in sum of squares is half the squared range.
+
+Integrate against $f(X-L)$. The sum integrates to $-5d$ while this nonnegative measure has mass $1/2-d$. Thus
+\[
+d\le\frac{c}{2(1+c)}=\frac1{\sqrt{20}}.
+\]
+
+\paragraph{2. Only five overlaps.}
+
+Put $a_i=|x_i|^2$ and $S=\sum a_i$. For any $i$ there is a linear functional modulo two taking zero on $x_i$ and one on each of the other four. Its kernel in $K$ has covolume $2d$, with only $\pm x_i$ shorter than one among nonzero vectors. Stretch along $x_i$ by $1/\sqrt{a_i}$. No length decreases, so the determinant bound of \cite[Part~I, \S\,6.3]{GoelHighDensity2026} gives $2d/\sqrt{a_i}\ge1/2$. Thus $a_i\le16d^2\le4/5$. On the other hand $|x_i+x_j|^2\ge1$ for all distinct $i,j$ by I \S\,1. Sum at fixed $i$ and use $\sum x_j=0$ to get $S+a_i\ge4$.
+
+Let $B$ be the four-ball of radius $1/2$, of volume $V=\pi^2/32$. The normalized overlap $p(a)$ of two such balls at squared separation $a$ satisfies
+\[
+p(a)=\frac{16}{3\pi}\int_{\sqrt a}^{1}(1-t^2)^{3/2}\,dt
+          \le 2(1-\sqrt a)^{5/2},\qquad 0\le a\le1 .
+\]
+Indeed slice the two caps perpendicular to their center line and use $1-t^2\le2(1-t)$, giving the factor $64\sqrt2/(15\pi)<2$. By the first two inclusion-exclusion terms on the torus of $K$,
+\[
+d\ge V\left(1-\sum_i p(a_i)\right).
+\]
+In detail the periodized indicator has integral $V$ over a fundamental cell (normalized mean $V/d$), and the integral of its unordered pair count is $V$ times the sum of the five overlaps. Subtracting gives a lower bound for the volume covered.
+
+To bound the sum, order $u_i=4/5-a_i$ decreasingly. We have $u_1+\sum_i u_i\le4/5$, $u_5\ge0$. This polytope is the convex hull of zero and the five points having first $k$ entries $(4/5)/(k+1)$ and remaining entries zero. Indeed use nonnegative differences $u_i-u_{i+1}$ with $u_6=0$, of respective costs $i+1$. The majorant $2(1-\sqrt a)^{5/2}$ is convex in $a$ by composition. At those vertices use the following strict upper bounds, checkable by squaring.
+\[
+\begin{array}{c|rrrrrr}
+ a&4/5&2/5&8/15&3/5&16/25&2/3\\\hline
+ 2(1-\sqrt a)^{5/2}\text{ below}&.008&.17&.08&.05&.036&.03
+\end{array}
+\]
+The six vertex sums from the table are bounded above by $0.040, 0.202, 0.184, 0.166, 0.152$, and $0.150$, respectively, so the sum is strictly below $1/4$ in every case. Thus $d>3\pi^2/128>1/\sqrt{20}$, contradicting II \S\,1.
+
+The final strict bound follows already from $\pi>3.1$. This proves rigidity. After identifying the configuration with the checkerboard, translate one included lattice site to zero. The period lattice of the translate is then a sublattice of the checkerboard, so its covolume is twice a positive integer. The strict upper bound leaves just two and four.
+
+\subsection*{III. Fixed-margin patches}
+
+Apply the full-dimensional argument of Part~1, \S\,II with lattice density threshold $1/6+\tau$ in place of the earlier threshold. We detail the role of the margin. In either of the two limiting arguments use patch radii tending to infinity, and omission and displacement tolerances tending to zero. Suppose counts in unit balls centered on the patch are uniformly bounded.
+
+\begin{enumerate}
+\item The total original lattice count is bounded by a constant times volume, by covering with half-unit balls, joint injectivity and the vanishing omission fraction. Thus the matched count per unit volume has lower limit at least $1/6+\tau$. This positive lower bound supplies four bounded independent periods exactly as in Part~1, \S\,II.1. Otherwise on radius-$T$ balls the matched sources lie in affine spaces of dimension at most three, giving a count per unit volume of order at most $1/T$ for arbitrarily large fixed $T$.
+\item The covering radius bound and the two Voronoi volume comparisons in Part~1, \S\,II.1 give bounded lattice bases after subselection, with limiting covolume at most $(1/6+\tau)^{-1}<6$. A uniformly sampled center in the patch avoids each fixed-width boundary strip and the fixed-radius neighborhoods of all omissions with probability tending to one. The limiting configuration about such centers contains the limiting lattice translate since the injection errors vanish. In particular when the limits have the unit gap our Theorem 1 supplies the checkerboard for Part~1, \S\,II.2.
+\item As in Part~1, \S\,II.3, the uniform count bound and the unit gap for translated limits follow from \cite[Part~II, \S\,I]{GoelHighDensity2026} in the shrinking-gap argument. In the extra detection test of \cite[Part~1, \S\,IV.3]{GoelSections2026}, use the positive test for the count and the determining family for the gap under failure of detection. This yields a regular ball in the first argument and a marked center contradicting the failure in the second. \cite[Part~II, \S\S\,II and V]{GoelHighDensity2026} give the stated local estimates. The sharp stretches of \cite[Part~II, \S\,I]{GoelHighDensity2026} have density one half, strictly above our patch threshold, and qualify on all sufficiently large balls.
+\item In the recurrence proof take the inner count threshold $1/6+\tau/2$ for the detection argument. Under a common dilation by $u$ close to one, $(1/6+\tau)/u^4$ exceeds this threshold. The original count per volume scales by $u^{-4}$, the omission fraction is unchanged and both displacements and radii scale by $u$. Choose external tolerances smaller and external minimum radius larger as in \cite[Part~1, \S\,IV.4]{GoelSections2026}. That argument applies with detection distance at most $S+2$ in the original periodic case or $2S+2$ in the copied regions after dilation. The same four-dimensional union bound or the periodic population estimate of \cite[Part~II, \S\,V]{GoelHighDensity2026} now gives both Gaussian alternatives and periodic rigidity.
+\end{enumerate}
+
+\section{Part 3: The One-Third Endpoint in Four Dimensions via Short-Label Triangles and Two Kernels}\label{part3}
+
+\subsection*{Statements}
+
+Use negative Fourier exponent in cycles. The checkerboard $D_4$ consists of integer vectors in four dimensions with even coordinate sum. Count occurrences with multiplicity. A unit gap means uniformly bounded counts on unit balls and Fourier transform $\tfrac12\delta_0$ on the open unit ball.
+
+\textbf{Theorem 1.} Suppose a counting measure in four-space with the unit gap contains a translate of a full-rank lattice of covolume at most six. Then it is congruent to $D_4$. In particular the contained lattice has covolume two, four or six.
+
+\textbf{Theorem 2.} There are positive absolute constants $R,\eta,\epsilon,\kappa,T_0$ as follows. In a four-ball of radius at least $R$ take all points there of a full-rank lattice translate. Require their number to be at least $(1/6-\eta)$ times the volume. After omitting at most a fraction $\eta$, require an injection of the remaining points into the configuration moving each by at most $\epsilon$. Other points are unrestricted. Call this a patch.
+
+\begin{itemize}
+\item Suppose a counting measure has uniformly bounded counts on unit balls, one patch and transform $\tfrac12\delta_0$ on the open ball of radius $1-\delta$, $0\le\delta<1$. It is congruent to $D_4$ at $\delta=0$. As $\delta\downarrow0$ the first and twenty-fourth squared neighbor distances differ from two by at most $(12+o(1))\delta$ uniformly at all sites. The coefficient is sharp.
+\item For a locally finite configuration of centered density one half put $T=\pi^2/a\ge T_0$, $a>0$, and $S=\exp(\kappa T)$. Require a patch ball in every four-ball of radius $S$, or a periodic configuration with at most $S$ sites in a full period cell and one patch. The lower limiting energy per point for $\exp(-a|x-y|^2)$ is at least that of $D_4$. Use ordered pairs of distinct occurrences in the same growing centered ball and divide by its population before taking the lower limit. Periodic equality requires congruence.
+\end{itemize}
+
+Patch data may vary. These conclusions extend Part~2, Theorems~1 and~2.
+
+\subsection*{I. Reduction to a character assignment}
+
+By Part~2, Theorem~1 the only new case is covolume six. Write $X$ for the given counting measure. Translate the lattice $L$ through zero, and put $K=L^*$ of covolume $1/6$. A short label is a nonzero member of $K$ of length below one. Write $\chi_v$ for the positive exponential in cycles at $v$. The remaining counting measure is $Z=X-L$. For every translate of a nonnegative Schwartz probability density $f$ positive at zero with sufficiently small Fourier support, the weighted masses on $X,L,Z$ are $1/2,1/6,1/3$ respectively. Every short phase has normalized weighted mean zero on $X$, hence $-1/2$ on $Z$, by the gap and Poisson summation. Use Part~1, \S\,I.1, noting that there are finitely many shorts. Thus we can enforce all these identities with the same weight and center it anew at any residual occurrence.
+
+Whenever $u,v,u-v$ are short, $1+\chi_u+\chi_v=0$ pointwise on $Z$. Indeed the integral of its squared modulus under the weight on $X$ is $3/2$, already attained on $L$. The two phases are opposite choices of the primitive cube roots. This also makes the phase of $u-v$ primitive.
+
+\paragraph{1. A single character suffices.}
+
+We first show it suffices to find any homomorphism $\phi:K\to\mathbb F_3$ nonzero on all short labels. Its kernel $N$ has covolume $1/2$ and minimum at least one, hence equals $D_4/\sqrt2$ after an orthogonal map by \cite[Part~I, \S\,6.3]{GoelHighDensity2026}. There is a short by the same determinant bound.
+
+Every short belongs to a triangle as above. Scale by $\sqrt2$ to put $N$ in $D_4$ coordinates. For a scaled short $x$ let $v=3x\in D_4$. We have $|v|^2<18$. Take $y=x/2+\delta$ with $v/2+\delta\in D_4$, so $y\in-x+D_4$.
+
+\begin{itemize}
+\item For two odd coordinates of $v$, take $\delta$ supported there with entries $\pm1/2$, choosing signs to correct parity. Both $y,x-y$ have length strictly below $\sqrt2$ by the triangle inequality.
+\item For all even coordinates, take $\delta=0$ if $v/2$ has even sum. Otherwise $v/2$ has odd sum and square below $4.5$, hence has a zero coordinate. Take $\delta$ the corresponding unit vector.
+\item For all odd coordinates, signs and permutation reduce $v$ to $(1,1,1,1)$ or $(3,1,1,1)$. Take $\delta=(-1,-1,1,1)/2$ or $(-1,1,1,1)/2$ respectively.
+\end{itemize}
+
+In the last two cases $|\delta|\le1$ and $\delta$ is perpendicular to $x$, so both squared norms are below two. The cosets exclude zero. In the original scale this gives the required triangle.
+
+The shorts generate $K$. Indeed in the scaled coordinates let $z$ be a shortest representative of a nonzero coset modulo $D_4$. Put $t=|z|\le1$ by nearest-integer rounding with parity correction and use signs and permutation to put the coordinates in decreasing nonnegative order. For each root $r$ with $\langle z,r\rangle>t^2/2$, the vectors $z,z-r$ both have length below $\sqrt2$. The three roots $e_1+e_j$ for $j=2,3,4$ qualify since $z_1\ge t/2\ge t^2/2$ and equality throughout implies all coordinates are $1/2$. At least one of $e_2+e_3,e_1-e_4$ qualifies. Otherwise $z_2+z_3\le t^2/2,\ z_4\le t^2/4,\ z_1\le3t^2/4$ give $t^2\le(9/16+1/4+1/16)t^4$, impossible. With either fourth choice the roots have absolute determinant two and thus generate $D_4$. They are differences of scaled shorts, and $z$ generates the quotient.
+
+Hence each residual site gives a character of order three with minimum-one kernel. At most two kernels occur. In the scaled coordinates of one such kernel $D_4$, choose $\xi$ generating the quotient modulo it. Another kernel $D'$ projects onto the quotient so contains $\xi+w$ with $w\in D_4$. By integrality
+\[
+D'\cap D_4\subseteq\{u\in D_4:\xi\cdot u\in\mathbb Z\}.
+\]
+Both groups have index three since $\xi\notin D_4^*$ by the order-four discriminant group and the order three of its class modulo $D_4$. Evenness forces $\xi\cdot w=-|\xi|^2/2\bmod1$, fixing $w$ modulo the intersection. This determines the other kernel. Return to original scale. The intersection of all occurring kernels has index at most nine in $K$ and is constant on $X$. Its dual supports $X$ and has point density at most $9/6=3/2$. Apply \cite[Part~XVI, Theorem~1]{GoelGrids2026}.
+
+\subsection*{II. A family determined by one short phase}
+
+Take a shortest $s$ of $K$, $t=|s|^2$. We have $1/9\le t\le1/\sqrt3$ by the determinant bound and the impossibility of $s,2s,3s$ all short. Indeed in the latter case the triangle on $0,s,2s$ makes $\chi_{3s}=1$ everywhere. Put $b^2=\max(1-t,1/2)$ and project $K$ perpendicularly to $s$ onto a three-lattice $Q$. Every nonzero vector of $Q$ with square $c<b^2$ lifts to two short vectors differing by $s$. Otherwise for the nearest offset $0\le y\le\sqrt t/2$ in absolute value we would have
+\[
+c\ge t-y^2,\qquad c\ge1-(\sqrt t-y)^2 .
+\]
+For $t\le1/2$ the second bound suffices. For $t>1/2$ their maximum is at least $1-1/(4t)\ge1/2$, by intersecting the two curves.
+
+Such vectors exist. The shortest projected square $c$ satisfies $c^3\le1/(18t)$ by \cite[Part~I, \S\,6.3]{GoelHighDensity2026} since $Q$ has covolume $1/(6\sqrt t)$. For $t\le1/2$ we have $t(1-t)^3>1/18$ by checking both endpoints and the single interior maximum. For $t\ge1/2$ we have $1/(18t)\le1/9<1/8$.
+
+Let $W$ be their span. They generate $Q\cap W$ by independent rounding as in \cite[Part~I, \S\,8.3]{GoelHighDensity2026}, since the expected residual square is less than $3b^2/4$. On the inverse image $H$ of $Q\cap W$ all phases on $Z$ are fixed powers of the single primitive cube root $R=\chi_s$ which may vary by site. Indeed the two lifts and $s$ form a triangle. For consecutive lifts $u,u+s$ this gives $\chi_u=R$ and $\chi_{u+s}=R^2$. Thus there is a homomorphism $\lambda:H\to\mathbb F_3$ with $\chi_h=R^{\lambda(h)}$ on $Z$, nonzero at every short of $H$. If $H=K$ we are done by Section~I.
+
+For any two shorts differing by a member of $H$ on which $\lambda$ is nonzero, the ratio of their phases is a primitive cube root fixed by $R$. Their sum has modulus one and mean $-1$ under each normalized weight on $Z$. Hence the sum is identically $-1$ there. Both phases are then fixed powers of $R$. This extends the homomorphism to the subgroup they generate with $H$.
+
+\subsection*{III. Completing the character}
+
+Project $Q$ off $W$ to obtain the quotient lattice $P$ of $K/H$. For $r=\dim W$ every nonzero projected vector has square greater than $(1-r/4)b^2$. Indeed round its lift along $r$ independent generators in $W$ shorter than $b$ with expected squared error below $rb^2/4$. A shorter lift outside $W$ is impossible.
+
+If $r=2$, $P$ is one-dimensional of spacing greater than $1/2$. Thus only the first generator or its negative can have short lifts. To choose an extension to $K$, each short lift of that generator forbids one of the three exponents. If two distinct exponents are forbidden the last step of Section~II determines the whole character, and otherwise we can choose any remaining exponent.
+
+If $r=1$, the planar lattice $P$ has minimum squared length greater than $3/8$. Choose a reduced basis $e,f$. Each projected vector of length below one is, up to sign, $e,f,e+f$ or $e-f$. Indeed either coefficient of absolute value at least two gives perpendicular length at least $\sqrt3$ times the minimum.
+
+If two different exponents are forbidden on one of those directions with short lifts, Section~II determines its phase relative to $R$. Enlarge $H$ by that primitive direction. The remaining quotient has rank one. Every other tested direction projects to one or two times a generator up to sign, by the absolute determinants. For either positive multiple two different exclusions again force its phase as in Section~II. The resulting linked subgroup then has index at most two in $K$. Its character kernel has index at most six in $K$, so gives a supporting lattice of density at most one. Apply \cite[Part~XVI, Theorem~1]{GoelGrids2026}. Otherwise each of the two multiples forbids at most one exponent for the remaining generator, since both multipliers are invertible modulo three. Choose an extension avoiding both.
+
+Finally assume at most one exclusion for each of the four directions. In the plane of possible extensions over $\mathbb F_3$ there are at most four forbidden lines, all of distinct directions. They cannot cover the plane except if all four occur and pass through a common point. Indeed after the first line each adds at most two points, and equality at each stage requires all intersections with the previous lines to coincide. In the concurrent case adjust lifts of $e,f$ by multiples of $s$ so the common point assigns both exponent zero. Write $A,B$ for their phases. The short lifts on the four directions now agree on $Z$ with $A,B,AB,A/B$ respectively since their discrepancies are in the kernel of $\lambda$. They agree also on $L$. Hence $1,A,B,AB$ are four mutually orthogonal unit columns in the normalized weighted measure on $X$. They all equal one on $L$, of normalized weight one third. The squared modulus of their sum has mean four but contributes at least $16/3$ there, impossible.
+
+This proves Theorem 1, since any contained lattice translate in the checkerboard has covolume twice a positive integer.
+
+\subsection*{IV. Patches at the endpoint}
+
+Use Part~1, \S\,II in dimension four. In each contradiction sequence take lattice count per volume at least $1/6-\eta_j$, radii tending to infinity and both tolerances tending to zero. As in Part~2, \S\,III the cap on unit counts bounds the total source count by a constant times the volume. The matched lattice count per volume therefore has lower limit at least one sixth. On the one hand this positive lower bound forces four independent bounded periods, by the proper-subspace count in Part~1, \S\,II.1. On the other hand the two Voronoi estimates and bounded bases give a limiting lattice of covolume at most six. A uniformly chosen center avoids the omissions and boundary on any fixed scale with probability tending to one. Almost surely under the joint limiting law (or by selecting centers avoiding the omissions and boundary on growing scales), the limit contains the entire lattice translate by injectivity and the vanishing displacement bound.
+
+Theorem 1 now applies even at the limiting covolume six. The two compactness applications in Part~1, \S\,II.3 therefore work at this new threshold. For gap radii tending to one, \cite[Part~II, \S\,I]{GoelHighDensity2026} gives the uniform count bound and the unit gap passes to the limit, forcing a regular ball as in \cite[Part~II, \S\S\,II and V]{GoelHighDensity2026}. The volume-preserving stretches there qualify with lattice density one half, so the sharp coefficient persists. For the extra detection test of \cite[Part~1, \S\,IV.3]{GoelSections2026}, failure for the increasing determining family gives the required count bound from its positive test, polynomial growth about the chosen centers and the unit gap in the limit. Convergence to a checkerboard would then force a mark, a contradiction.
+
+Thus detection holds with some positive internal tolerance $\eta_1$ at threshold $1/6-\eta_1$. Choose $0<\eta<\min(\eta_1/2,1/12)$ so that $(1/6-\eta)/u^4>1/6-\eta_1$ for all dilations $u$ sufficiently close to one. Omission fractions are unchanged, and the radius and displacement bounds admit the same buffers as in \cite[Part~1, \S\,IV.4]{GoelSections2026}. Apply that argument: for recurrence the detection distance is at most $S+2$ in the original configuration and $2S+2$ in copied regions after dilation, while for the periodic population alternative a single detection anywhere suffices. Together with the grid union bound for recurrence, this gives the asserted comparisons and periodic equality conclusion.
+
+\section{Part 4: Explicit Lattice Inclusion Bounds Through Covolumes \texorpdfstring{$6.006$}{6.006} and \texorpdfstring{$6.2$}{6.2}}\label{part4}
+
+\subsection*{Statements}
+
+Use negative Fourier exponent in cycles. Count occurrences with multiplicity. Write $D_4$ for the integer vectors in four dimensions with even coordinate sum. A unit gap means uniformly bounded counts on unit balls and Fourier transform $\tfrac12\delta_0$ on the open unit ball. Put $V_1=6.006$, $V_2=6.2$.
+
+\textbf{Theorem 1.} Suppose a counting measure in four-space with the unit gap contains a list of $m=1$ or $2$ translates of a common full lattice of covolume at most $V_m$. Then the measure is congruent to $D_4$. In particular the common covolume is two, four or six.
+
+\textbf{Theorem 2.} There are absolute constants $R,\eta,\epsilon,\kappa,T_0>0$ as follows. In a four-ball of radius at least $R$ take all occurrences there of a list of $m=1$ or $2$ translates of a common full lattice. Require at least $(m/V_m-\eta)$ times the ball volume in occurrences. After omitting at most a fraction $\eta$ of the list occurrences there, require a joint injection of the rest into the configuration moving each by at most $\epsilon$. Other occurrences are unrestricted. Call this a patch.
+
+\begin{itemize}
+\item Suppose a counting measure has uniformly bounded counts on unit balls, one patch and transform $\tfrac12\delta_0$ on the open ball of radius $1-\delta$, $0\le\delta<1$. At $\delta=0$ it is congruent to $D_4$. As $\delta\downarrow0$ its first and twenty-fourth squared neighbor distances differ from two by at most $(12+o(1))\delta$ uniformly at every site. The coefficient is sharp.
+\item For a locally finite configuration of centered density one half put $T=\pi^2/a\ge T_0$, $a>0$, and $S=\exp(\kappa T)$. Require a patch ball in every four-ball of radius $S$, or periodicity with at most $S$ sites in some full period cell and one patch. The lower limiting energy per point for $\exp(-a|x-y|^2)$ is at least that of $D_4$. Count ordered pairs of distinct occurrences with both endpoints in the same growing centered ball and divide by its population before taking the lower limit. Periodic equality requires congruence.
+\end{itemize}
+
+Patch data may vary. Part~3 proved the exact assertion through covolume six with a qualitative positive margin in the patch theorem. We make the covolume bounds in the exact test explicit beyond six. The tolerances in Theorem 2 remain existential.
+
+\subsection*{I. A common projection argument}
+
+Translate the first lattice through zero, writing $X$ for the configuration, $L$ for this lattice and $V$ for its covolume. We build directly on the projection, consecutive-lift, quotient-direction, and exclusion framework of Part~3, \S\S\,II--III. By Part~3, Theorem~1 it suffices to exclude $6<V\le V_m$. Put $K=L^*$ and call its nonzero labels of length below one short. We will produce a homomorphism from $K$ into the cube roots of unity nontrivial on every short. Its kernel would have minimum at least one and covolume at most $3/V<1/2$, contrary to \cite[Part~I, \S\,6.3]{GoelHighDensity2026}. Thus such an assignment suffices even if it does not represent a character at any site of $X$.
+
+Use the probability measure on the occurrences of $X$ with weights $2f$, where $f$ is a nonnegative Schwartz probability density with Fourier support sufficiently close to zero. By Part~1, \S\,I.1, Poisson summation and the gap, each prescribed lattice translate has weight $2/V$ and every short phase $\exp(2\pi i v\cdot x)$ has mean zero. The same support works for the finite set of all shorts. Four labels with all pairwise differences short are impossible. Their phase columns would be orthonormal but agree on $L$ of weight greater than $1/4$, contradicting the mean square of their sum.
+
+\paragraph{1. Two consecutive lifts.}
+
+Take a shortest nonzero $s$ of $K$, write $t=|s|^2$, and put
+\[
+1/9\le t\le1/\sqrt3,\qquad b^2=\max(1-t,1/2).
+\]
+The first inequality follows from $0,s,2s,3s$ and the second from \cite[Part~I, \S\,6.3]{GoelHighDensity2026}. Project perpendicularly to $s$, giving a three-lattice $Q$ of covolume $1/(V\sqrt t)$ by primitivity. Each nonzero vector of $Q$ of square $c<b^2$ has two consecutive short lifts differing by $s$. In fact with nearest absolute axial offset $0\le z\le\sqrt t/2$, failure would imply
+\[
+c\ge t-z^2,\qquad c\ge1-(\sqrt t-z)^2 .
+\]
+The second bound suffices for $t\le1/2$. Otherwise the maximum is at least $1-1/(4t)\ge1/2$ by intersection. Such vectors exist since the shortest projected square has cube at most $2/(V^2 t)<1/(18t)$ by \cite[Part~I, \S\,6.3]{GoelHighDensity2026}. For $1/9\le t\le1/2$ use $t(1-t)^3>1/18$ by checking the endpoints and the single interior maximum. For $t\ge1/2$ use $t/8>1/18$.
+
+There cannot be three consecutive short lifts $u-s,u,u+s$ of a nonzero projection. Otherwise $0,s,u,u+s$ have all differences short. In particular every nonzero projected vector has square at least $1/4$. Indeed for $t\le1/3$ a smaller square would give three short lifts since the extreme axial offsets around a nearest lift have magnitude at most $3\sqrt t/2$. For $t>1/3$ minimality of $s$ gives the bound $3t/4>1/4$ using a nearest lift.
+
+\paragraph{2. A basis and the remaining directions.}
+
+Let $W$ be the span of the vectors of $Q$ shorter than $b$, with dimension $r\in\{1,2,3\}$. Take a basis of $Q\cap W$ among them. To justify this choose $r$ independent such vectors of least index in $Q\cap W$. For a nontrivial coset of their integer span round its representative's coefficients independently to adjacent integers preserving their expectations. The expected squared residual is below $rb^2/4$. Some residual has length below $b$ and all its coefficients have modulus below one. Replacing a vector with nonzero coefficient lowers the index by multilinearity, impossible. For $r=2$ take a reduced basis, whose two lengths are still below $b$ by planar reduction. Its Gram matrix has least eigenvalue at least $1/8$ since the inner product has modulus at most half the smaller square.
+
+Let $H$ be the preimage of $Q\cap W$ in $K$. It is primitive and has basis $s$ with the lower short lift $u$ of each chosen vector $q$. The two short lifts are necessarily the nearest two, so
+\[
+u=q-\lambda s,\qquad u+s=q+(1-\lambda)s,\qquad 0\le\lambda\le1 .
+\]
+For $r=3$ the coefficients of the projection of any short in the chosen basis of $Q$ have sum of absolute values at most five. Indeed each has modulus at most $V\sqrt t\,b^2$ by determinants. This is below three since $\sqrt t\,b^2\le\max(2/(3\sqrt3),1/(2\sqrt[4]3))$. The three integers cannot all have modulus two since halving that projection would give a nonzero vector of square below $1/4$.
+
+For $r<3$ let $P$ be the orthogonal projection of $K$ off the real span of $H$. Each nonzero vector of $P$ has square strictly greater than $(1-r/4)b^2$ by rounding a lift in $Q$ along the chosen projected basis in $W$, with expected squared error there below $rb^2/4$. A lift outside $W$ shorter than $b$ is impossible. If $r=2$ the spacing exceeds $1/2$, so only the first generator up to sign can have short lifts.
+
+If $r=1$, $P$ is a plane lattice of minimum square above $3/8$. In a reduced basis $e,f$ the only possible nonzero projections of shorts are, up to sign,
+\[
+e,\quad f,\quad e+f,\quad e-f .
+\]
+Indeed an absolute coefficient at least two gives perpendicular distance at least $\sqrt3$ times the minimum. We call these the four directions. When both diagonals occur, $E=|e|^2,F=|f|^2$ satisfy $E+F<1$ by averaging and $E,F>3b^2/4$, so $t>1/3$.
+
+\paragraph{3. Excluded assignments.}
+
+In each argument below we first obtain a character on $H$ taking values in the cube roots and nontrivial on shorts there. Fix lifts of a basis of $P$ and use the corresponding linear combinations as lifts for the other directions. Each short over a given direction differs from its chosen lift by a member of $H$, hence forbids one choice of cube root for the chosen lift. Avoiding all such exclusions gives the required character on $K$. Orienting a short in the opposite direction just inverts its phase. We use both multiplicative notation, with $\omega=e^{2\pi i/3}$, and additive notation, with thirds in $\mathbb R/\mathbb Z$.
+
+When $r=1$ and each direction has at most one exclusion, the four forbidden lines in the parameter plane over $\mathbb F_3$ can cover the plane only when all four occur and are concurrent. Indeed their directions are distinct so each line after the first adds at most two points, with equality at every step requiring all previous intersections to coincide. Call a direction with two exclusions forced, since only one root remains.
+
+\paragraph{4. When both diagonals are forced.}
+
+Suppose $r=1$. We need the following geometric fact for assignments extending a character on $H$ nontrivial on its shorts. If both diagonals have at least two distinct short lifts, no assignment nontrivial on the short lifts over the diagonals can assign the trivial value to \textbf{all} short lifts over the two axes.
+
+Let $c=|q|^2$ in \S\,2. Thus $3t/4\le c<b^2$. Each diagonal has two short lifts separated by at least $\sqrt t$, so its square is below $1-t/4$ by averaging. Hence
+\[
+E+F<1-t/4,\qquad E,F\ge b^2-c/4 .
+\]
+The second inequalities use rounding along $q$. Since $3b^2/2<1-t/4$ and $b^2\ge1-t$, we get $t>2/5$ and $3/4\le c/t<3/2$.
+
+Suppose the assertion fails. Write the nearest lift of $e$ as $e+w$ with $w$ in the plane of $H$. In orthogonal coordinates use $s=(\sqrt t,0)$ and the nearer lift $u'=(z,\sqrt c)$ of $q$, with $|z|\le\sqrt t/2$. Both are short with nontrivial character by the hypothesis on the restriction to $H$ in \S\,3. Successive rounding gives $|w|^2\le(t+c)/4$, so $E+|w|^2<1$ by the preceding bounds. Its shifts by $\pm s,\pm u'$ cannot be short since all short lifts of $e$ are assigned the trivial value. Therefore
+\[
+\begin{aligned}
+   2|\langle w,s\rangle|&\le E+t-1+|w|^2\le t/8+|w|^2,\\
+   2|\langle w,u'\rangle|&\le E+c+t/4-1+|w|^2\le c/4+|w|^2.
+ \end{aligned}
+\]
+Indeed $E\le1-t/4-b^2+c/4$ and $3(t-b^2)/4\le t/8$ by $t\le1/\sqrt3$.
+
+Put $x=|w|^2/t$, $y=c/t$. Using the first bound to control the term with $z$ in the second gives
+\[
+x\le (x+1/8)^2/4+(3x/2+y/4+1/16)^2/(4y).
+\]
+This is impossible for $1/8\le x\le(1+y)/4$, $3/4\le y\le3/2$. Subtract $x$ from the right. By convexity check the endpoints in $x$. After substitution both expressions are convex in $y$. The four endpoint values are $-35/768$ and $-17/384$ at $x=1/8$ (for $y=3/4$ and $y=3/2$, respectively), and $-65/768$ and $-65/384$ at $x=(1+y)/4$ (for $y=3/4$ and $y=3/2$, respectively), all strictly negative. Thus $|w|^2<t/8$. The same holds over $f$. The two nearest lifts have sum of squared norms below $E+F+t/4<1$, so either their sum or their difference is short by the parallelogram identity. This is a short diagonal lift assigned the trivial value, impossible.
+
+\subsection*{II. Two translates}
+
+Use the additive convention and let $\phi:K\to\mathbb R/\mathbb Z$ be pairing with the difference of the translates. Write $\|x\|$ for distance to the nearest integer for phases in this convention. Put
+\[
+\varepsilon=19/1000,\qquad \sigma=1/3-\varepsilon .
+\]
+Then $\|\phi(v)\|>\sigma$ for every short $v$. Indeed in the probability measure of Section~I the two translates have equal weights $2/V$, so
+\[
+|1+\exp(2\pi i\phi(v))|\le V/2-2\le1.1,
+\]
+whereas $2\cos(\pi\sigma)>1.1$ by the addition formula, $\cos x\ge1-x^2/2$ and $\sin x\ge x-x^3/6$ at $x=\pi\varepsilon$.
+
+\paragraph{1. A linear correction.}
+
+Change the sign of $\phi$ so $\phi(s)$ has representative in $[0,1/2]$. For every chosen lift, $\phi(s),\phi(u),-\phi(u+s)$ have representatives between $\sigma$ and $1-2\sigma$, summing to one. To see this, $\phi(u)$ cannot have negative representative since its distance from $-\phi(s)$ in that half arc would be at most $1/2-\sigma<\sigma$. The two positive representatives sum to more than $1/2$, so the third is positive too. In particular every basis value differs from $1/3$ by less than $2\varepsilon$.
+
+On the real span of $H$ take the real linear functional $\ell$ equal to these signed errors at the basis vectors. Extend by zero on its orthogonal complement. Put $\psi=\phi-\ell$ modulo one. On $H$ it takes exact thirds. We record bounds on $\ell$.
+
+At a projected basis vector $q$, $\ell(q)$ interpolates the errors at $u,u+s$, measured against $1/3$ and $2/3$. Write $D=\ell(s)/\varepsilon\in[-1,2]$. The error at $u$ in these units lies between $-1$ and $1-D$, and that at $u+s$ is the same error plus $D$. Thus both have modulus at most $(5-D)/3$ by the bounds two at $D=-1$ and one at $D=2$, with linear interpolation. The axial norm is $\varepsilon |D|/\sqrt t$. In bounding the squared norm use convexity of the sum of squared bounds to take the worse endpoint of $[-1,2]$. All functional norms use the Euclidean metric.
+
+\begin{itemize}
+\item For $r=3$, on a short $v$ the axial and projected contributions to $|\ell(v)|$ are at most $6\varepsilon$ and $10\varepsilon$ by I \S\,2. Their sum is below $\sigma$. Thus $\psi$ is the required assignment on $H=K$.
+\item For $r=2$, I \S\,2 gives $\|\ell\|^2/\varepsilon^2\le\max(36+16,9+64)=73$. Any short outside $H$ has squared length of its projection onto $H^\perp$ above $b^2/2\ge1/4$. Its change of argument has magnitude at most $\varepsilon\sqrt{73\cdot3/4}$. In particular $\|\psi(v)\|>1/3-(1+\sqrt{73\cdot3/4})\varepsilon>1/6$ there. On $H$ all shorts have nonzero assigned third since $\sqrt{73}\varepsilon<\sigma$. On a lift of the quotient generator at most two values are forbidden. Indeed among three arguments differing by thirds one has distance at most $1/6$ to the nearest integer. Choose a remaining value to extend the assignment.
+\item For $r=1$ let $c$ be the squared length of the projected generator. Now $\|\ell\|^2/\varepsilon^2\le\max(4/t+1/c,1/t+4/c)\le40$, again by the two endpoints. Every short on $H$ has nonzero assigned third. For a short outside $H$ the square of its projection along $H^\perp$ exceeds $3b^2/4$ by rounding. Thus $\|\psi(v)\|>1/3-\zeta$ where
+\[
+\zeta=\varepsilon\left(1+\sqrt{(1-3b^2/4)\max(4/t+1/c,1/t+4/c)}\right).
+\]
+\end{itemize}
+For $t\le1/3$ the radicand is at most $40/3$ by using $\max(4/t+4,1/t+16)$ and checking both convex expressions at $1/9,1/3$. Thus $\zeta<1/9$. For $t\ge1/3$ use $c\ge3t/4$, giving an upper bound $19(1-3b^2/4)/(3t)\le19/2$ on the radicand. Thus $\zeta<1/12$ here.
+
+\paragraph{2. The last plane.}
+
+Use I \S\,3. On each direction there are at most two forbidden values by the same circle argument. Whenever two are forbidden, the actual value of $\psi$ on that lift is within $\zeta$ of the unique remaining third. This follows since it avoids both forbidden thirds by distance greater than $1/3-\zeta$. In cases with both diagonals present, $t>1/3$ by I \S\,2, giving $\zeta<1/12$.
+
+We record two consequences, to be used in the common argument in Section~IV.
+
+\begin{itemize}
+\item No assignment can take a forbidden value in each of the four directions. If it did, subtract the assigned values on $e,f$ from the corrected arguments on their lifts to obtain $x,y$ modulo one. The four resulting short phases would have arguments $x,y,x+y,x-y$ up to sign, all of norm greater than $1/4$ since both diagonals occur. All circular distances among $0,x,y,x+y$ would exceed $1/4$, impossible.
+\item When two forced directions form an integral basis, their forced choices cannot be forbidden on a direction given by their signed sum. Setting both arguments to the forced thirds changes the argument on such a sum by at most $2\zeta<1/3-\zeta$, so none of its short lifts can be sent to zero.
+\end{itemize}
+
+\subsection*{III. One translate}
+
+\paragraph{1. A random character with exact values on $H$.}
+
+Now $6<V\le6.006$. Use the weighted probability of Section~I on $X$ restricted and renormalized to $X-L$. Write $E$ for expectation. At the sampled site let $\chi$ be the character on $K$, conjugating the entire character if necessary to have $\chi(s)=e^{ia}$ with $0\le a\le\pi$. Then for every short $v$,
+\[
+E\operatorname{Re}\chi(v)=-p,\qquad p=\frac{2}{V-2}>.4992 .
+\]
+In particular the random variable $T_u=1+\chi(u)+\chi(u+s)$ satisfies
+\[
+\|T_u\|_2^2=3-6p\le .75(V-6)\le .0045 .
+\]
+Let $\tau=\sqrt{.0045}$, $\omega=e^{2\pi i/3}$ and $K_0=2\pi/3$. Write
+\[
+\delta=a-2\pi/3,\qquad \chi(u)=-e^{-ia/2}e^{i\theta_u},\quad |\theta_u|\le\pi .
+\]
+Since $T_u=1-2\cos(a/2)e^{i\theta_u}$,
+\[
+|\delta|\le K_0 |T_u|,\qquad |\theta_u|\le\pi|T_u| .
+\]
+For the first use concavity of $2\cos(a/2)$ to the left of $2\pi/3$ and its negative slope of magnitude at least $\sqrt3/2$ to the right. For the second minimize over nonnegative coefficients multiplying $e^{i\theta_u}$. The minimum distance from one to the ray is one for $|\theta_u|\ge\pi/2$, otherwise $|\sin\theta_u|$.
+
+At each site choose the real linear functional $\ell$ on the real span of $H$ with values $\delta$ on $s$ and $\theta_u-\delta/2$ on the lower lifts. Extend by zero on the orthogonal complement. Thus
+\[
+\psi(v)=\chi(v)e^{-i\ell(v)},\quad \psi(s)=\psi(u)=\omega,\qquad
+ \|\ell(s)\|_2\le K_0\tau,\qquad
+ \|\ell(q)\|_2\le2K_0\tau .
+\]
+Indeed $\ell(q)=\theta_u+(\lambda-1/2)\delta$. In particular $\psi$ restricts to a \textbf{fixed} character on $H$. For every short $v$ we have
+\[
+E\operatorname{Re}\psi(v)\le -p+\|\ell(v)\|_2 .
+\]
+
+\paragraph{2. Coupled errors.}
+
+For each projected basis vector $q_j$ with lower lift $u_j$ put $h_j=|T_{u_j}|$. To estimate the error at one of them suppress the index and write
+\[
+z=2\cos(a/2),\qquad x=z-1,\qquad y=2\sqrt z\sin(\theta_u/2),\qquad
+                 x^2+y^2=h^2 .
+\]
+For $h\le1/2$,
+\[
+|\delta|\le(2/\sqrt3)|x|+h^2,\qquad |\theta_u|\le|y|+h^2 .
+\]
+Indeed on $1/2\le z\le3/2$ the second derivative of $2\arccos(z/2)$ has modulus below two. Also $|\theta_u|\le\arcsin h\le (\pi/3)h$ by distance to the ray and convexity. Then
+\[
+|\theta_u|\le |y|/\sqrt z+|\theta_u|^3/24
+ \le |y|+\sqrt2|xy|+(\pi/3)^3 h^3/24\le|y|+h^2,
+\]
+using the derivative bound on $z^{-1/2}$. Since $(|y|+|x|/\sqrt3)^2\le4h^2/3$ and $\ell(q)=\theta_u+(\lambda-1/2)\delta$, on the event where all $h_j\le1/2$ we obtain
+\[
+|\delta|\le(2/\sqrt3)h_1+h_1^2\le1.155h_1+h_1^2,\qquad
+          |\ell(q_j)|\le(2/\sqrt3)h_j+1.5h_j^2\le1.155h_j+1.5h_j^2 .
+\]
+On its complement of probability at most $4r\tau^2$ we charge two for the change in a real part.
+
+For $r=3$ the axial coefficient of a short has modulus at most three in the orthogonal decomposition along $s$ and $W$, and the projected coefficients have sum of moduli at most five. Hence the expected change in real part is at most
+\[
+8(1.155)\tau+(3+7.5+24)\tau^2<.79 .
+\]
+No short is assigned one since $-p+.79<1$. This finishes $H=K$.
+
+For $r=2$ bound the change by the length of the component of the short in the real span of $H$ times the norm of $\ell$ on the good event. This length is at most one, and below $\sqrt{3/4}$ outside $H$ by I \S\,2. Denote the chosen upper bound by $l$. By the Gram eigenvalue the squared norm of the functional is bounded by $9\delta^2+8\sum_j\ell(q_j)^2$. Separate the linear and quadratic bounds above by the triangle inequality. Cauchy--Schwarz on the linear terms and addition of the quadratic terms give expected change at most
+\[
+l\sqrt{9+16}\,(1.155)\tau+(3+2\sqrt8\cdot1.5+16)\tau^2 .
+\]
+This is below $.52$ on $H$ and below $.47$ outside $H$. Thus no short of $H$ is assigned one. The short lifts over the remaining generator forbid at most two choices of cube root. Otherwise we would have three strictly negative real expectations summing to zero. We can extend by choosing the remaining root.
+
+For $r=1$ write $c=|q|^2$. The expected squared Euclidean norm of $\ell$ is at most $(9+16)K_0^2\tau^2$ by \S\,1 and $c\ge1/4$. Hence no short on $H$ is assigned one, since $-p+5K_0\tau<1$. In fact $c\ge\max(3t/4,1-9t/4)$ by the nearest-lift and three-lift arguments of I \S\,1.
+
+Put $M=1-3b^2/4$. For a short outside $H$ its component in the real span of $H$ has squared length below $M$. Applying the coupled bounds on $s,q$ gives
+\[
+|\ell(v)|\le
+ \sqrt{\tfrac43 M(1/t+1/c)}\,h+\sqrt{M(1/t+9/(4c))}\,h^2
+ \le 2.17h+4h^2
+\]
+for $h\le1/2$. For the linear coefficient the squared bound is at most $14/3$. Indeed for $1/9\le t\le1/3$ substitute $M=(1+3t)/4,\ c\ge1-9t/4$ and use convexity with endpoint values $124/27,14/3$. Above $1/3$ substitute $c\ge3t/4$ and use that $M/t$ is nonincreasing. For the quadratic coefficient use $M\le5/8,\ t\ge1/9,\ c\ge1/4$.
+
+For $h>1/2$ the bound $2.17h+4h^2$ already exceeds two, so in every case it bounds the change in real part. Thus every short outside $H$ satisfies
+\[
+E\operatorname{Re}\psi(v)\le-p+2.17\tau+4\tau^2<-0.335593<-1/3 ,
+\]
+using $p>0.4992$ and $\tau=\sqrt{0.0045}<0.0671$.
+
+\paragraph{3. Four lines and forced values.}
+
+Use I \S\,3 on the remaining plane. Write the two parameters additively in $\mathbb F_3$, so the value $j$ specifies $\omega^j$. At most two values are forbidden per direction because the real expectations are strictly negative. For any assignment, divide the random phases by its values. If a direction is forced and the assignment gives it the forced value, the resulting phase $U$ on that direction satisfies
+\[
+E\operatorname{Re} U>2/3
+\]
+by adding the bounds on $\omega U,\bar\omega U$ from the two excluded values.
+
+We obtain the same two properties as for two translates.
+
+\begin{itemize}
+\item No point of the parameter plane can lie on forbidden lines from all four directions. Normalize by such a point and write $U,V'$ for the two resulting phases. Then $U,V',UV',U/V'$ are all phases on shorts up to conjugation. Consequently the expected squared modulus of $1+U+V'+UV'$ is strictly below $4-12/3=0$.
+\item When two forced directions form an integral basis, their forced choices cannot be forbidden on a direction given by their signed sum. Indeed normalize by the forced assignment and orient the two phases $A,B$ so their product is on the tested direction. Then
+\[
+2+2 E\operatorname{Re}(AB)=E|A+\bar B|^2
+                  \ge (E\operatorname{Re}(A+\bar B))^2>16/9 .
+\]
+\end{itemize}
+Thus $AB$ cannot be a short phase.
+
+\subsection*{IV. Completing both assignments}
+
+Assume $r=1$. The proof now uses only the bound of two exclusions per direction, the two observations from Section~II \S\,2 or Section~III \S\,3 respectively, and the geometry of Section~I. We use exponents modulo three for both problems.
+
+If no direction is forced, I \S\,3 and the first observation suffice. With at most one diagonal present, any two directions form an integral basis. After satisfying one forced direction, the two others can exclude at most two choices in total unless a second direction is forced. In the latter case use the second observation on the third direction if present.
+
+Suppose now both diagonals occur. Both axes have short lifts. Indeed in the notation of I \S\,4, $E+F<1$, $E,F>3b^2/4$, and the squared cost of lifting either is at most $(t+c)/4<3b^2/4$ by rounding. Here $E,F$ temporarily denote the two projected squares.
+
+Suppose an axis is forced, say $e$. Fix its forced value to be zero by using shifted parameters. Orient the other directions as $f,f+e,f-e$. If no choice works, the three nonempty sets of forbidden values on them cover $\mathbb F_3$. If one can pick a different value from each, they are $a,a+b,a-b$ respectively with $b\ne0$ since these three values are distinct and sum to zero modulo three. The point assigning $b$ on $e$ and $a$ on $f$ violates all four directions, impossible by the first observation. Otherwise two sets are the same singleton and the third has the other two values, since otherwise the three sets have distinct representatives. Indeed in the presence of a singleton, remove its value from the other two and use the assumed coverage. With no singleton, choose from the first set to leave two distinct choices in the other two together, possible since the union has size three. Thus the third direction is forced to take the common singleton value. If it is $f$, apply the second observation to $e,f$ and either diagonal. If it is a diagonal, apply the second observation to $e$ and that diagonal, testing $f$. Both cases contradict the singleton exclusion.
+
+Suppose neither axis is forced and only one diagonal is forced, say $e+f$. Fix its sum to the forced value. Each axis and the other diagonal excludes at most one of the three assignments left. For failure these three exclusions must be distinct. Use the assignment satisfying both axes on that line as the origin. Then the other diagonal forbids zero. The two excluded axis values are nonzero and not negatives of each other, so equal some $a\ne0$. The point $(a,a)$ violates all four directions, since $2a$ is forbidden on the forced diagonal. Again this is impossible.
+
+Finally suppose both diagonals are forced. Take the unique solution of the two diagonal constraints, by determinant two, as the origin. If it fails on the axes, assume $e$ forbids zero. If $f$ forbids a nonzero value $a$, the point $(0,a)$ violates every direction. Otherwise all shorts above either axis are assigned the trivial value at the origin, since neither axis is forced. This contradicts I \S\,4.
+
+Thus in every case the character exists, giving the contradiction in Section~I. This completes the exclusion. Once $X$ is congruent to $D_4$, translating one lattice site to zero gives $L$ as a sublattice of a rotated $D_4$. Its covolume is twice its integer index. This proves Theorem 1.
+
+\subsection*{V. One approximate patch}
+
+Use Part~1, \S\,II in dimension four and Part~3, \S\,IV. We detail the count change for two translates. In either limiting argument let the patch radii increase to infinity, with the omission, count and displacement tolerances tending to zero. Pass to a fixed $m$. With uniformly bounded unit counts at every possible center in the patch ball, joint injectivity bounds matched sources on every half-unit ball centered there. The total number of sources is therefore bounded by a constant times volume and only a vanishing fraction of the volume in occurrences can be lost. Thus the matched list count per volume has lower limit at least $m/V_m$.
+
+As in Part~1, \S\,II.1 this forces four independent periods of bounded length. Indeed otherwise each translate inside balls of fixed large radius $T$ would lie in a proper affine subspace, yielding a matched list count per volume at most $O(m/T)$ after covering. The lattice covering radii are bounded. Apply both Voronoi comparisons of Part~1 to each translate using the common lattice. The count cap bounds the covolume away from zero. The total list count per volume differs by a vanishing amount from $m$ times the single-lattice density, so the limiting covolume is at most $V_m$. Take converging bases and both offsets when $m=2$.
+
+A uniform center in the patch ball avoids the boundary and the omissions on every fixed scale with probability tending to one. Thus in the joint limit of Part~1, \S\,II.2 the configuration contains the entire list almost surely. Joint injection and vanishing displacements retain multiplicities even if the two shifts converge together. Theorem 1 applies at the inclusive limit.
+
+For the shrinking-gap assertion the count and compactness bounds of \cite[Part~II, \S\,I]{GoelHighDensity2026} give unit-gap limits and thus a regular ball as in Part~1, \S\,II.3. Apply \cite[Part~II, \S\S\,II and V]{GoelHighDensity2026}. The sharp stretches there are lattices of density one half, hence qualify already with $m=1$. For the extra detection test in \cite[Part~1, \S\,IV.3]{GoelSections2026} the positive test and increasing determining family give the same bounds and unit-gap limits under failure of detection. The resulting convergence to a checkerboard forces a mark, a contradiction.
+
+For the copying argument of \cite[Part~1, \S\,IV.4]{GoelSections2026} use an external tolerance $\eta$ below half the internal tolerance $\eta_1$, so $(m/V_m-\eta)u^{-4}>m/V_m-\eta_1$ at both thresholds under dilation by $u$ sufficiently close to one. Omissions are unchanged and the displacement and radius bounds admit the same buffers as there. Apply the recurrence bound with detection distances $S+2$ and $2S+2$ in original and copied regions. The four-dimensional grid estimate and the single detection under the periodic population bound give the energy comparison and periodic equality assertion. This proves Theorem 2.
+
+\section{Part 5: A General Sampling Trace Bound and Section Recognition Above Density \texorpdfstring{$1/2 - \pi\sqrt{3}/16$}{1/2 - pi sqrt(3)/16}}\label{part5}
+
+\subsection*{Statements}
+
+Use the negative Fourier exponent in cycles. Count occurrences with multiplicity. Write $D_j$ for the even-sum integer lattice in dimension $j$. A gap $(\rho,g)$ means uniformly bounded counts on unit balls and Fourier transform $\rho\delta_0$ on the open ball of radius $g$ about zero, with $\rho,g>0$.
+
+\textbf{Theorem 1.} Suppose a counting measure $Y$ in $\mathbb R^k$, $k\ge1$, has gap $(\rho,g)$ and contains a translated full lattice of density $d$. Put $B=B(0,g/2)$. If $d>\rho-|B|$, then $\rho/d$ is an integer. More precisely Section~I bounds $\rho-d$ by a rank integral.
+
+\textbf{Theorem 2.} Suppose $X$ in four-space has gap $(1/2,1)$ and contains in an affine three-plane a counting measure $Y$ with gap $(1/2,\sqrt3/2)$ in plane coordinates. If $Y$ contains a translated rank-three lattice of density $d>1/2-\pi\sqrt3/16$, then $Y$ is congruent to $D_3$ and $X$ to $D_4$. The lattice has covolume two, four or six.
+
+\textbf{Theorem 3.} In four-dimensional ambient space there are absolute $R,\eta,\epsilon,\kappa,T_0>0$ as follows. In a ball of radius at least $R$ and volume $V$ in an affine three-plane take all points there of a rank-three lattice translate, at least $(1/6-\eta)V$ points. Allow arbitrary additional occurrences in that ball and require at least $(1/2-\eta)V$ occurrences in total. After omitting at most a fraction $\eta$ of the total, require a joint injection into the configuration moving each by at most $\epsilon$. Other sites are unrestricted. Call this a patch. Patch data may vary.
+
+\begin{itemize}
+\item With gap $(1/2,1-\delta)$, $0\le\delta<1$, one patch forces congruence to $D_4$ at $\delta=0$. As $\delta\downarrow0$ the first and twenty-fourth squared neighbor distances differ from two by at most $(12+o(1))\delta$ uniformly at every site. The coefficient is sharp.
+\item For a locally finite configuration of centered density one half put $T=\pi^2/a\ge T_0$, $a>0$, and $S=\exp(\kappa T)$. Require a patch ball in every four-ball of radius $S$, or periodicity with at most $S$ sites per full period cell and one patch. The lower limiting energy per point for $\exp(-a|x-y|^2)$ is at least that of $D_4$. Count ordered pairs of distinct occurrences in the same growing centered ball and divide by its population before taking the lower limit. Periodic equality forces congruence.
+\end{itemize}
+
+\subsection*{I. A trace bound in any dimension}
+
+Let $Y$ be a counting measure in $\mathbb R^k$ with uniformly bounded counts on unit balls and transform $\rho\delta_0$ on the open ball of radius $g>0$. Suppose $Y$ contains a translated lattice of density $d>0$, translated back through zero and denoted by $L$. Write $K=L^*$, $Z=Y-L$. For the open ball $B$ of radius $g/2$ centered at zero and a bounded half-open fundamental cell $C$ of $K$, put
+\[
+I_\xi=\{v\in K:\xi+v\in B\},\quad m_\xi=|I_\xi|,\quad \xi\in C.
+\]
+\textbf{Claim.} Almost everywhere $m_\xi d\le\rho$, and
+\[
+\rho-d \ \ge\ |B|-|\{\xi\in C:m_\xi d=\rho\}| .
+\]
+In particular if $d>\rho-|B|$ then $\rho/d$ is an integer.
+
+\paragraph{1. The sampling identity.}
+
+Use the negative Fourier exponent in cycles. For $h$ smooth compactly supported in $B$ let $\check h$ denote its inverse Fourier transform and $h_\xi$ the column with entries $h(\xi+v)$ indexed by $I_\xi$. On these fibers put
+\[
+A_\xi=\rho I_{m_\xi}-d\,\mathbf1\mathbf1^*.
+\]
+Then
+\[
+\sum_{x\in Z}|\check h(x)|^2
+                =\int_C h_\xi^* A_\xi h_\xi\,d\xi .
+\]
+Indeed the squared modulus has Fourier support strictly inside the gap. On $Y$ the result is $\rho\|h\|_2^2$ by the transform and Plancherel. On $L$ it is $d\int_C|\sum_{v\in I_\xi} h(\xi+v)|^2\,d\xi$ by Poisson summation. Subtract, counting occurrences separately.
+
+The matrices are bounded since $I_\xi$ ranges over finitely many subsets. The identity extends to all $L^2(B)$ by density, the upper bound $\rho\|h\|_2^2$ on the samples and continuity of each evaluation of the inverse transform. Thus $A_\xi$ is positive semidefinite almost everywhere, by choosing a constant column on any positive-measure set with fixed $I_\xi$ and zero elsewhere. On a nonempty fiber its eigenvalue on the constant column is $\rho-m_\xi d$ and the others are $\rho$. This proves the first bound. Empty fibers contribute zero throughout.
+
+\paragraph{2. Evaluating at one remaining site.}
+
+Write $A_\xi^+$ for the inverse on the range and zero on the kernel. The finite list of possible matrices gives bounded inverses on their ranges. For a single occurrence $x$ of $Z$ let
+\[
+e_x(\xi)_v=\exp(-2\pi i(\xi+v)\cdot x),\qquad
+    U(x)=\int_C e_x(\xi)^* A_\xi^+ e_x(\xi)\,d\xi .
+\]
+Use the $L^2(B)$ test $h_\xi=A_\xi^+e_x(\xi)$. At $x$ the inverse transform is $U(x)$. The total squared norm of its samples on $Z$ is $U(x)$ by the identity, so $U(x)^2\le U(x)$ and $0\le U(x)\le1$.
+
+Take a nonnegative Schwartz probability density $f$ positive at zero with Fourier transform supported sufficiently close to zero as in Part~1, \S\,I.1. All nonzero differences within each $I_\xi$ have length strictly below $g$, and there are only finitely many such differences across all $\xi$. Choose the support so that modulation by any of them stays inside the gap and avoids zero. By the gap and Poisson summation,
+\[
+\sum_{x\in Z}f(x)=\rho-d,\qquad
+    \sum_{x\in Z} f(x)e_x(\xi)e_x(\xi)^*=A_\xi .
+\]
+Thus
+\[
+\rho-d\ \ge\ \sum_{x\in Z} f(x) U(x)
+    =\int_C \operatorname{tr}(A_\xi^+ A_\xi)\,d\xi
+    =\int_C (m_\xi-\mathbf1_{\{m_\xi d=\rho\}})\,d\xi .
+\]
+All integrands before taking the trace are bounded with summable weights. Since $\int_C m_\xi\,d\xi=|B|$, this proves the claim. The open ball is allowed even at the limiting radius since the initial tests have compact support in its interior and the occurring lattice differences form a finite set.
+
+\subsection*{II. Application to a section}
+
+Here $\rho=1/2$, $g=\sqrt3/2$ and $|B|=\pi\sqrt3/16$. Thus the hypotheses give $1/(2d)$ integral. As $1/8<1/2-\pi\sqrt3/16<1/6$, only $1,2,3$ are possible. The first two cases follow from Part~1, Theorem~1.
+
+\paragraph{1. Two lifts.}
+
+Let $d=1/6$. Measure lengths of the reciprocal labels in units $\sqrt3/2$. The scaled lattice has covolume $4/(9\sqrt3)$. Call a nonzero label of scaled length below one short. A label in these units is paired with a physical point after multiplying the label by $\sqrt3/2$. The normalized weights $2f$ on $Y$ from Section~I, also using translates with $f(0)>0$ before translation, give mass $1/3$ to $L$ and mean zero to every short phase. Four labels with pairwise short differences are impossible. Indeed the mean square of the sum of their phases would be four while $L$ alone contributes $16/3$. For three such labels the contribution from $L$ is exactly three, so the sum of their phases vanishes at each residual site by centering the weight there.
+
+Take a shortest label $s$ with scaled square $t$. By the four-column test on $0,s,2s,3s$ and \cite[Part~I, \S\,6.3]{GoelHighDensity2026},
+\[
+1/9\le t,\qquad t^3\le32/243,\qquad t<.51 .
+\]
+Project along $s$. For the shortest projected square $c$, planar reduction gives
+\[
+c\le\frac{8}{27\sqrt t}\le1-t.
+\]
+Indeed $t(1-t)^2\ge64/729$ by checking $1/9,.51$ and the single interior maximum, with equality possible only at $1/9$.
+
+If a shortest projected vector has two consecutive short lifts $u,u+s$, then on every residual site the phases of $u$ and $s$ are equal primitive cube roots. Indeed for their phases $U,R$ the triangle $0,u,u+s$ gives $1+U+UR=0$, forcing $U$ and $UR$ to be the two distinct primitive cube roots and $R=U$. Thus $3s,u-s$ are constant in phase on $Y$. In the original metric they span squared area
+\[
+(3/4)^2\,9tc\le(3/2)\sqrt t <25/16 .
+\]
+The factor $(3/4)^2$ restores the original area squared. Apply \cite[Part~5, \S\,III.1]{GoelSections2026}. The hypotheses there are the two gaps, inclusion and two independent constant labels with squared area at most $25/16$. No assumption on the other layers of $X$ is needed.
+
+\paragraph{2. Boundary case.}
+
+Otherwise $c=1-t$ and all shortest projected vectors have zero axial offset. In fact for the nearest offset $z\in[0,\sqrt t/2]$ in absolute value the adjacent offset of absolute value $\sqrt t-z$ gives squared length $c+(\sqrt t-z)^2\le1$ with equality necessary. Hence $t=1/9$, $c=8/9$, and equality holds in planar reduction. A reduced planar basis $u,v$ and its difference all have square $c$ after orienting the basis at angle $\pi/3$. Use their zero-offset lifts. The triangle $0,u,v$ makes the phase of $u+v$ constant since the two primitive phases have product one, and $0,s,2s$ makes $3s$ constant. These constant labels are perpendicular with original squared lengths $2,3/4$. Their squared area is $3/2<25/16$, again sufficient by \cite[Part~5, \S\,III.1]{GoelSections2026}.
+
+This proves Theorem 2. For example suppose $X$ with gap $(1/2,1)$ contains in one affine three-plane a list of $3m$ translates of a common rank-three period lattice of covolume at most $6m$, $m$ a positive integer. As in \cite[Part~2, \S\,I.1]{GoelSections2026}, horizontal averaging gives equality and vanishing sums at nonzero reciprocal labels of squared length below $3/4$. By Poisson summation this gives the required gap on the list. If $m$ representatives form a coset of a subgroup of order $m$ modulo the periods, their full preimage is a lattice translate of covolume six. This suffices at every $m$, including six such representatives among eighteen. The remaining representatives need no further condition. The subgroup hypothesis is essential to this application of the argument.
+
+\subsection*{III. One approximate patch}
+
+We use Part~1, \S\,II in dimension three. We give the changes explicitly since the two count hypotheses play different roles. In each compactness argument let radii tend to infinity and both tolerances decrease to zero. Write $V_j$ for the three-volume. With uniformly bounded unit counts at every possible center in the patch disk, the matched source counts in half-unit balls there are bounded by injectivity. Thus total source counts are $O(V_j)$ and only $o(V_j)$ sources are omitted, even when all omissions fall on the lattice. Matched lattice and total counts divided by $V_j$ have lower limits at least $1/6$ and $1/2$ respectively.
+
+The first bound ensures three independent lattice periods of bounded length by Part~1, \S\,II.1. Otherwise on balls of fixed large radius $T$ the lattice points lie in a proper affine subspace, giving only $O(V_j/T)$ matched lattice sites in all. Bounded covering radii follow. Comparing Voronoi cells with slightly smaller and larger balls gives a positive lower covolume bound and limiting covolume at most six. Take converging frames and bases as there.
+
+Under the polynomial count bounds and unit-gap limits required in Part~1, \S\,II.2, choose centers uniformly in the patch balls. On every fixed scale the boundary and omissions are avoided with probability tending to one. In a subsequential joint limiting law the configuration therefore contains the limiting matched sources, which contain a whole lattice translate, almost surely. The second count bound and tangential stationarity give expected matched density at least one half. The normal sinc-square test of Part~1, \S\,II.2 forces equality and integer heights, with the matched sources exhausting the central layer almost surely. Reading the zeroth coefficient in the resulting periodic normal frequency gives the induced gap $(1/2,\sqrt3/2)$ on that layer. Theorem 2 now applies since $1/6>1/2-\pi\sqrt3/16$. As in Part~1, some actual translations about patch centers converge to a checkerboard.
+
+For gaps tending to the unit gap, \cite[Part~II, \S\,I]{GoelHighDensity2026} supplies the required count bounds and testing compactly inside the gap gives the unit-gap limits. Thus some fixed patch parameters force a regular ball for all sufficiently small deficits, since otherwise the convergence just proved contradicts absence of such a ball. Apply \cite[Part~II, \S\S\,II and V]{GoelHighDensity2026}. The volume-preserving stretches of parameter $s$ in \cite[Part~II, \S\,I]{GoelHighDensity2026} carry the coordinate section $D_3$ to lattices in three-planes of density $\exp(-s)/2$, tending to one half as $s\to 0$. For any fixed positive tolerances and small enough stretch, large disks in those planes meet both count requirements with no omissions or displacements. The sharp coefficient therefore persists.
+
+For the extra detection test of \cite[Part~1, \S\,IV.3]{GoelSections2026}, use Part~1, \S\,II.3 with both original marks retained. If no fixed enlargement of the test family and choice of positive parameters work, take an increasing determining family and thresholds tending to zero with no mark in the patch and no detection within two of it. The positive test gives uniform unit counts there and polynomial count bounds around patch centers by \cite[Part~5, \S\,IV.1]{GoelSections2026}. Every translated limit about those centers has the unit gap by the determining tests. Convergence along selected centers to a checkerboard then forces a mark, a contradiction.
+
+Choose external tolerances smaller and the minimum radius larger to cover both applications. Under dilation by $u$ close to one both count ratios scale by $u^{-3}$. For internal tolerance $\eta_1$ take $\eta<\min(\eta_1/2,1/12)$ so $(b-\eta)u^{-3}>b-\eta_1$ for $b=1/6,1/2$. The omitted fraction is fixed and the displacement and radius bounds have the same buffers as in \cite[Part~1, \S\,IV.4]{GoelSections2026}. Apply that argument. For recurrence the distance to a mark or detection is at most $S+2$, or $2S+2$ in the copied regions, where the exceptional-center term adds at most a constant times the bad-cube weight divided by $T$. The grid bound uses $O((1+S)^4)$ points with $4\kappa$ smaller than the new discrepancy exponent, and the energy comparison follows from \cite[Part~II, \S\,V]{GoelHighDensity2026} together with \cite[Part~I, (13)--(14)]{GoelHighDensity2026}. In the periodic population case one detection anywhere suffices. This gives the energy and periodic equality conclusions of Theorem 3.
+
+\section{Part 6: Equality in a Sampling Density Bound Forces a Periodic Complement, and Section Threshold \texorpdfstring{$0.1591$}{0.1591}}\label{part6}
+
+\subsection*{Statements}
+
+Count occurrences with multiplicity in $\mathbb R^k$, $k\ge2$. Use Fourier frequencies in cycles with negative exponent. Assume $Y$ has uniformly bounded unit counts and transform $\rho\delta_0$ on the open ball of radius $g$ about zero, $\rho,g>0$. Suppose $Y$ contains $P$, a list of $a\ge1$ translates $t_j+L$ of one full lattice of density $b$. Write $d=ab$, $Z=Y-P$, $K=L^*$ and $R=g/2$. Use a bounded half-open basis cell $C$ of $K$. Put $\chi_v(x)=\exp(2\pi i v\cdot x)$ and
+\[
+\begin{aligned}
+ I_r(\xi)&=\{v\in K:|\xi+v|<r\}, \qquad F(r)=\int_C\operatorname{rank}A(I_r(\xi))\,d\xi,\\
+ A(I)_{vw}&=\mathbf1_{v=w}-\frac b\rho\sum_{j=1}^a\chi_{w-v}(t_j)\quad(v,w\in I).
+\end{aligned}
+\]
+
+\textbf{Theorem 1.} We have $\rho-d\ge F(R)$. Equality holds exactly when $Z$ consists of distinct translates of $L$, each once, and for almost every $\xi$ the matrix of phases at labels $I_R(\xi)$ on the residual representatives has full row rank, with one row per representative. The empty residual is allowed. If $F(R)=|B(0,R)|$ the bound is strict.
+
+\textbf{Theorem 2.} If $a=1$ and $\rho/d$ is nonintegral, then $\rho-d\ge |B(0,R)|+c$ with $c>0$ depending only on $k,g$ and $\min_{m\ge0,\ m\in\mathbb Z}|1-md/\rho|$. If $a\ge2$ and $\rho-|B(0,R)|\le d<\rho$, then for fixed $L,a,\rho,g$ the possible relative shifts lie in a finite union of zero sets of nonzero trigonometric polynomials, hence have measure zero on the product torus.
+
+\textbf{Application.} In Part~5, Theorem~2 it suffices that the lattice in the three-plane have density at least $0.1591$. Its point count threshold in Theorem 3 can be reduced to $0.1591-\eta$ per unit three-volume, retaining the separate total count threshold and all other hypotheses with new constants. The unrestricted Gaussian question remains open.
+
+\subsection*{I. A discrete diffraction limit}
+
+Use the period lattice $L$ from the statements. Take half-open basis parallelepipeds $Q_N$ with sides $N$ times those of $L$, volume $V_N$, and grid $\Gamma_N=N^{-1}L^*$, for positive integers $N$. Put
+\[
+Y_N=Y|_{Q_N},\quad b_N(h)=\widehat Y_N(h)/(\rho V_N),\qquad
+ \eta_N=\sum_{h\in\Gamma_N}|b_N(h)|^2\delta_h .
+\]
+Here $b_N(0)\to1$ by integrating the gap against translates of a Schwartz probability density with small Fourier support. After integration over $Q_N$ the boundary error is $O(N^{k-1})$ by unit counts and rapid decay.
+
+For every smooth compactly supported test $\psi$, Poisson summation gives
+\[
+\int\psi\,d\eta_N
+  =\frac1{\rho^2 V_N}\sum_{p,q\in Y_N}\sum_{\ell\in NL}\widehat\psi(p-q+\ell)
+  =\frac1{\rho^2 V_N}\int \psi(h)|\widehat Y_N(h)|^2\,dh+o(1).
+\]
+Indeed the copy of $Y_N$ repeated over $NL$ has bounded unit counts independent of $N$, by the fixed cell shape. At each $p$ the contribution from other copies is bounded by $C(1+\operatorname{dist}(p,\partial Q_N))^{-k-2}$. Summing by strips gives the same boundary error before normalization.
+
+Every bounded open set $U$ of diameter below $g$ has
+\[
+\int_U |\widehat Y_N|^2\le \rho\#Y_N.
+\]
+Use \cite[Part~1, \S\S\,I.2--I.3]{GoelLocalSampling2026} in this dimension. The inverse transform of $\mathbf1_U\widehat Y_N$ has total sample square norm $\rho\int_U|\widehat Y_N|^2$ on $Y$ by the gap, first for smooth interior data then by density and continuous evaluation. Its sum on $Y_N$ is the integral on the left, so Cauchy--Schwarz gives the estimate. Thus $\eta_N$ is locally bounded by a finite cover and has a vaguely converging subsequence with limit $\eta$ satisfying $\eta(U)\le1$. To see the bound on the limit, use smooth tests supported in $U$ between zero and one, then exhaust it. The atom contributed at zero already tends to one, so $\eta=\delta_0$ in the open gap by testing neighborhoods of zero and any single point inside it together. In particular $\eta_N-|b_N(0)|^2\delta_0$ converges to $\eta-\delta_0$.
+
+\subsection*{II. Counting ranks near the half-gap radius}
+
+This adapts the finite-mesh comparison of \cite[Part~16, \S\,II.4]{GoelLocalSampling2026} to the residual problem of Part~5, \S\,I. For any bounded Jordan measurable frequency set $D$, replace the ball in the definition of $I_r$ by $D$ and denote the integrated rank by $F_D$. The possible index sets are finite since $C$ is bounded. Fix $\beta>0$ bounding the nonzero singular values of these matrices from below, taking any positive number if every block vanishes. We may use the same $\beta$ for all $D$ in a fixed bounded ball and for all subsets of the corresponding index sets.
+
+Form the columns $\chi_h$ for $h\in D\cap\Gamma_N$ on the occurrences of $Y_N$, divided by $\sqrt{\rho V_N}$. Their Gram matrix is $I_{\rm id}+E_N$ with entries $b_N(h-h')$ before subtracting the identity. Each coset $t_j+L$ contributes exactly $b\chi_{h'-h}(t_j)/\rho$ if $h'-h\in K$, zero otherwise, by finite character orthogonality on $L/NL$. The half-open cell contains one representative for each class even for a translate. The remaining Gram matrix thus has form $A_N+E_N$, where $A_N$ is block diagonal with blocks $A(I)$ for the frequencies modulo $K$. It can have negative eigenvalues before adding $E_N$.
+
+The residual matrix has rank at most $\#Y_N-dV_N$. Its kernel meets $(\ker A_N)^\perp$ in dimension at least $\operatorname{rank}A_N-\#Y_N+dV_N$. On that intersection $\|E_Nu\|=\|A_Nu\|\ge\beta\|u\|$. Sum the squares over an orthonormal basis of the intersection. The rank of $A_N$ divided by $V_N$ tends to $F_D$ by Riemann sums on $C$ using $\Gamma_N$ of cell volume $1/V_N$. Block changes occur only across translates of the null boundary of $D$ and the cell boundary. This proves
+\begin{equation}\label{eq:part6_1}
+\beta^2(F_D-\rho+d)\le\lim_N\|E_N\|_{\rm HS}^2/V_N
+ =\int_{|h|\ge g}|D\cap(D+h)|\,d\eta(h) .
+\end{equation}
+Here the Hilbert--Schmidt norm squared is the sum of the squared entry moduli. For the last identity use the selected subsequence. The diagonal error tends to zero after normalization. Each nonzero difference occurs with multiplicity $V_N(|D\cap(D+h)|+o(1))$ uniformly on the grid, counting ordered pairs. Indeed the normalized boundary error is bounded by twice the volume of a shrinking neighborhood of $\partial D$ using cells of diameter $O(1/N)$. Use local boundedness and continuity and compact support of the overlap function.
+
+At $D=B(0,R)$ the right side vanishes. For $D=B(0,R+s)$ with $0<s<1$ only $g\le |h|\le g+2s$ contributes. Its mass is bounded in terms of $k,g$ by a finite cover. The maximum overlap consists of two caps of height $s$ and base radius $\sqrt{gs+s^2}$, of total volume $O_{k,g}(s^{(k+1)/2})$. Hence
+\begin{equation}\label{eq:part6_2}
+F(R)\le \rho-d,\qquad F(R+s)\le \rho-d+O_{k,g}(\beta^{-2}s^{(k+1)/2}).
+\end{equation}
+Here $F$ is nondecreasing by nesting of principal submatrices, even when the larger blocks are indefinite.
+
+\subsection*{III. Periods from equality}
+
+For any finite $I$ fitting strictly in a translate of the radius-$R$ ball, the matrix $A(I)$ is exactly the Gram matrix of $\chi_v$ on $Z$ with weights $f/\rho$ as in Part~5, \S\,I. Indeed all nonzero differences are shorter than $g$. Choose a nonnegative Schwartz probability density $f$, positive at zero, with Fourier support so small that the weighted mean on $Y$ is $\rho$ and the weighted means of these nonconstant phases vanish. On $P$ each translate contributes its phase at the shift times $b$, by Poisson summation. This holds with the same matrix for every translate of $f$. Its kernel therefore consists precisely of the relations holding at \textbf{every} residual site, by recentering. In particular $F(R)$ integrates the dimension of the span of these functions on $Z$.
+
+Now suppose $F(R)=\rho-d$. For a unit direction $\theta$ for which no nonzero $v\in K$ satisfies $|R\theta+v|=R$, put $I=\{v\ne0:|R\theta+v|<R\}$. Both $I$ and $I\cup\{0\}$ fit strictly by a slight inward displacement. We must have
+\[
+1\in\operatorname{span}\{\chi_v|_Z:v\in I\}
+                   \quad\text{as functions on }Z .
+\]
+Otherwise adding zero increases rank by one. In a small neighborhood of $R\theta$ all the other memberships are fixed for all sufficiently small changes in radius. Choose the neighborhood to project injectively modulo $K$. On the portion with $R<|\xi|<R+s$ the rank increases by one, giving $F(R+s)-F(R)\ge c s$, contradicting \eqref{eq:part6_2} since $k\ge2$. Generic directions are dense since $k\ge2$ and only finitely many proper hyperplane sections are excluded. On approaching any direction take a constant subsequence of the finite label sets. Thus a relation holds in every direction, now with $|R\theta+v|\le R$ and $v\ne0$.
+
+If $\widehat Z$ has a support point $q$ outside $K$, take one of least norm in its coset modulo $K$. Necessarily $|q|\ge g$ by the gap and periodicity of $P$. Use $\theta=-q/|q|$ in the preceding relation. Multiplying the residual measure by it and taking Fourier transforms forces $q-v$ in the support for at least one of these $v$. But
+\[
+|q-v|^2\le |q|^2+(1-|q|/R)|v|^2<|q|^2,
+\]
+a contradiction. Therefore $\widehat Z$ is supported on $K$. Localizing at each point by a smooth cutoff gives only a point mass, since its inverse transform is bounded by the uniform count bound and a nonconstant polynomial would be unbounded. This proves $L$-periodicity. In fact every period $t$ of $P$ is preserved. The block $A(I)$ splits into principal blocks according to equal values of $\chi_v(t)$ since translation by $t$ permutes the list of shifts modulo $L$ with multiplicity. Project the generic-direction relation to the block containing zero, using the Gram interpretation. Only $v$ with $\chi_v(t)=1$ remain. The same limiting argument and descent, now modulo the subgroup of $K$ with $\chi_v(t)=1$, then exclude support outside $\{q\in K:\chi_q(t)=1\}$, since within $K$ the transform of $P$ itself is supported there. This works for each $t$ separately. If the residual has $n$ occurrences per cell, its density is $nb$ and its fiber rank never exceeds its number of distinct cosets. Since $|C|=b$, equality is exactly the stated row rank condition with no repetitions. If $F(R)=|B(0,R)|$ every strictly fitting block is nonsingular since a singular principal Gram block would force rank loss in every containing fiber on an open set of centers, while the integrated size is the ball volume. This contradicts the generic-direction relation in case of equality.
+
+\subsection*{IV. Consequences}
+
+For $a=1$, each nonempty block is $I_{\rm id}-(d/\rho)uu^*$ with $u_v=\chi_{-v}(t_1)$. It has eigenvalue $1-md/\rho$ on $u$, where $m$ is the block size, and eigenvalue one on its orthogonal complement. When $\rho/d$ is nonintegral, take
+\[
+\beta=\min_{m=0,1,\ldots}|1-md/\rho|>0.
+\]
+Then $F(r)=|B(0,r)|$ at every radius by unfolding the integral. The volume gain in \eqref{eq:part6_2} is linear to first order, so taking a sufficiently small fixed $s>0$ depending only on $k,g,\beta$ proves the first assertion of Theorem 2.
+
+For $a\ge2$ and $\rho-|B(0,R)|\le d<\rho$, Theorem 1 forces a nonempty singular block. Indeed full column rank almost everywhere would give $F(R)=|B(0,R)|$ by unfolding, requiring strict inequality in the opposite direction. For each possible strictly fitting nonempty $I$ the determinant is a trigonometric polynomial. It is nonzero at coincident shifts unless $d|I|=\rho$. In this exceptional case $|I|\ge2$ and moving one shift to make its phase vector nonproportional to the others gives a positive semidefinite matrix $I_{\rm id}-A(I)$ of trace one and rank at least two. Its top eigenvalue is less than one. The determinant is therefore not identically zero, so has zero set of measure zero by induction on coordinates. Translating all shifts together preserves the determinant by diagonal unitary conjugation, and only finitely many index sets occur. This proves the second assertion.
+
+\subsection*{V. Section application}
+
+In this section $a=1$. We prove the application in the statements, retaining both gap hypotheses of Part~5, Theorem~2. We need only treat $0.1591\le d\le0.16$, since $1/2-\pi\sqrt3/16<0.16$. Translate $Y$ and its lattice together so $P=L$. Use Sections~I--II with
+\[
+\rho=1/2,\qquad g=\sqrt3/2,\qquad R=g/2,\qquad s=0.00072 .
+\]
+Thus $Y$ has the section gap and contains $L$ of density $d$, with reciprocal $K$. We will choose a frequency domain slightly smaller than $B_{R+s}$.
+
+\paragraph{1. Removing boundary overlaps.}
+
+No four distinct points of $K$ have all differences of length below $g$. Indeed the phase columns of four such points are orthogonal in the weighted probability measure on $Y$ from Part~5, \S\,I, while on $L$ of weight $d/\rho>1/4$ all four phases equal one. The squared norm of their sum gives a contradiction. Thus $K$ has minimum at least $g/3$ by four successive multiples, and every open ball of radius $R$ contains at most three members of $K$.
+
+Let $S=\{R-s<|x|<R+s\}$. In each class modulo $K$ meeting $S$ retain just the lexicographically first point of $S$ there. Include the open ball of radius $R-s$ unaltered and call the union $D$. These are bounded Jordan measurable sets, since the choice uses only finitely many translated spheres and a fixed order on the differences. Write $S'=D\cap S$. Then
+\[
+|B_{R+s}|-|D|\le\frac12\sum_{0<|v|<2(R+s),\ v\in K}|S\cap(S+v)|
+ \le 4\pi R^2s^2\sum_v\frac1{|v|}.
+\]
+For the first inequality count unordered pairs in each class. For the second use polar coordinates around the axis $v$ with radii $r=|x|,u=|x-v|$. The volume element after angular integration is $2\pi ru\,dr\,du/|v|$. Each radius contributes integral $2Rs$.
+
+The last sum is less than 111. In fact the average of $1/|x|$ on $B(v,R)$ equals $1/|v|$ for $|v|\ge R$ and $(3-t^2)/(2R)$ for $t=|v|/R\le1$, by integrating first on spheres about $v$ where the average is the reciprocal of the larger of the sphere radius and $|v|$. For $t\ge2/3$ the average is at least $23/(27|v|)$. The balls overlap at most threefold inside $B_{3R+2s}$. Therefore
+\[
+\sum_v\frac1{|v|}\le\frac{27}{23}\frac{3\cdot 2\pi(3R+2s)^2}{4\pi R^3/3}<111,\qquad
+ |D|\ge |B_R|+(3\pi/4)s-262s^2 .
+\]
+
+\paragraph{2. The effective matrix.}
+
+Use $Q_N,V_N,\Gamma_N,b_N,\eta_N,\eta$ of Sections~I--II, along its convergent subsequence. On $D\cap\Gamma_N$ the normalized Gram matrix of the residual $Y_N-L|_{Q_N}$ is $A_N+E_N$. The blocks of $A_N$ on classes modulo $K$ are $I-2d\mathbf1\mathbf1^*$. All differences within each block are strictly shorter than $g$, since at most one point lies in the outer annulus and all others have radius below $R-s$. Thus every block has size $m\le3$ and $A_N$ is positive definite with minimum eigenvalue at least $0.04$.
+
+Let $J$ embed the coordinate space for $S'\cap\Gamma_N$ into that for $D\cap\Gamma_N$. The columns of $A_N^{-1/2}J$ are orthogonal because they belong to distinct blocks. Their squared norms are diagonal entries of $A_N^{-1}$, at most
+\[
+1+\frac{2d}{1-2dm}\le \lambda(d)=\frac{1-4d}{1-6d}.
+\]
+Write $A_N^{-1/2}J=U B$ with $U$ isometric and $B$ diagonal and nonnegative.
+
+Fix a sufficiently small $\epsilon>0$. Up to a matrix with squared Hilbert--Schmidt norm $o(V_N)$, $E_N$ is $J E' J^*$ where $E'$ is its annulus submatrix restricted to entries with $|x-y|\ge g-\epsilon$. Indeed the entries at differences in the closed ball of radius $g-\epsilon$ give negligible normalized squared norm by vague convergence after subtraction of the central atom and the diagonal estimate of Section~II. Entries with at least one inner point give negligible normalized squared norm even without that restriction. Their limiting bound is the overlap integral with one domain $B_{R-s}$ and the other $B_{R+s}$, vanishing for $|h|\ge g$. Here and below the uniform grid-cell estimate for overlap applies just as in Section~II. Thus
+\[
+A_N^{-1/2}(A_N+E_N)A_N^{-1/2}=I+U T U^*+H,\qquad
+ T=B E' B,\quad \|H\|_{\rm HS}=o(\sqrt{V_N}) .
+\]
+In particular
+\[
+\limsup_N\|T\|_{\rm HS}^2/V_N
+   \le \lambda(d)^2 \int_{|h|\ge g}|B_{R+s}\cap(B_{R+s}+h)|\,d\eta(h)
+   \le \lambda(d)^2 (15.16)(2.73)s^2 .
+\]
+For the last step a closed cap of directions of cosine at least $0.868$ on the shell from $g$ through $g+2s$ has diameter at most $2g\sqrt{1-0.868^2}+4s<g$. Its mass is at most one. Its angular fraction is $(1-0.868)/2$, giving total mass below $15.16$ by averaging. The two caps in the overlap have combined volume at most $2\pi(R+s)s^2<2.73s^2$.
+
+\paragraph{3. Counting a rank loss only once.}
+
+Let $\Pi$ be the orthogonal projection onto the kernel of the conjugated Gram matrix, of dimension $l$. Put $W=U^*\Pi U$. This is a positive contraction of trace at most $l$. Taking the trace against $\Pi$ gives
+\[
+l\le |\operatorname{tr}(WT)|+\sqrt l\,\|H\|_{\rm HS}.
+\]
+For annulus coordinates write $\theta_x=x/|x|$ and let $M_j$ be the real diagonal multiplier by its $j$th component. The matrix $W'=\sum_{j=1}^3 M_j W M_j$ is also a positive contraction of the same trace. Thus
+\[
+\|W-W'\|_{\rm HS}^2\le \operatorname{tr}(W^2)+\operatorname{tr}((W')^2)\le 2l .
+\]
+The entries of $W-W'$ are those of $W$ multiplied by $1-\theta_x\cdot\theta_y$. Wherever $T$ can be nonzero this multiplier is at least
+\[
+\frac{(g-\epsilon)^2-4s^2}{2(R+s)^2}>1.99
+\]
+for sufficiently small fixed $\epsilon$, by the cosine law. Cauchy--Schwarz therefore gives $|\operatorname{tr}(WT)|\le \sqrt{2l}\,\|T\|_{\rm HS}/1.99$. Including $l=0$, we obtain
+\[
+\limsup_N l/V_N\le 21\lambda(d)^2 s^2 ,
+\]
+since $2(15.16)(2.73)/(1.99)^2<21$. This step uses the nearly opposite directions of the interacting frequencies, independently of their mass distribution.
+
+\paragraph{4. Conclusion.}
+
+The kernel dimension is at least the number of columns minus the number of residual occurrences, since the conjugation preserves rank. The residual count divided by $V_N$ tends to $\rho-d$, so
+\[
+1/2-d\ge |D|-21\lambda(d)^2 s^2
+                      >0.34008+2.35s-(262+21\lambda(d)^2)s^2.
+\]
+The last expression minus $1/2-d$ is concave in $d$, because $\lambda$ is positive increasing and convex. At $d=0.1591$ we have $\lambda<8.01$, so $262+21\lambda^2<1610$ and the right side exceeds $0.34093>0.3409$. At $d=0.16$ we have $\lambda=9$ and the right side exceeds $0.34075>0.34$. These strict numerical bounds follow already from $3.14159<\pi<22/7$ and $1.73205<\sqrt3<1.73206$. This contradiction proves the result. The compactness, detection and dilation arguments of Part~5, \S\,III apply with $0.1591$ in place of $1/6$, since the limiting covolume is at most $10000/1591$ and the new endpoint is included. For both $b_0=0.1591$ and $b_0=1/2$ use $(b_0-\eta)u^{-3}>b_0-\eta_1$ under dilation by $u$ sufficiently close to one, with external tolerance $0<\eta<\eta_1/2$ for a sufficiently small internal tolerance $\eta_1$.
+
+\section{Part 7: Sharp Projected-Pair Recognition and Root-Plane Angular Resolution in One Window}\label{part7}
+
+\subsection*{Statements}
+
+Use cycle frequencies with negative Fourier exponent, $w=1/2$, $\alpha=\sqrt3/2$ and $D_4$ the even-sum integer lattice. A configuration is a locally finite counting measure, with occurrences counted separately. A unit gap means uniformly bounded masses on unit balls and transform $w\delta_0$ in the open unit ball.
+
+Choose orthogonal two-planes $E,F$ in four-space, and take a translate $C$ of $D_R^E\times D_L^F$, where $D_s$ denotes the closed disk of radius $s$. For orthogonal projection $\pi_E$ set
+\[
+Q_\epsilon(X,C)=
+ \frac{\#\{(p,p')\in (X\cap C)^2:|\pi_E(p-p')|\le\epsilon\}}
+      {|D_R|\,|D_L|^2},\qquad M=\frac{w^2}{\alpha}=\frac1{2\sqrt3}.
+\]
+Count ordered pairs including identical occurrences. Centers, orientations and aspect ratios may vary.
+
+\textbf{Theorem 1.} Uniformly at the unit gap,
+\[
+Q_\epsilon(X,C)\le M+o(1)\quad(R,L\to\infty,\ \epsilon\downarrow0).
+\]
+There exist absolute $R_0,\epsilon_0,\eta>0$ such that a single window with $R,L\ge R_0$ and $Q_{\epsilon_0}\ge M-\eta$ forces congruence to $D_4$. We call this a qualifying window. For a gap of radius $1-\delta$ with the same coefficient and mass assumption, one such window implies that, uniformly as $\delta\downarrow0$, the first and twenty-fourth squared neighbor distances at every site differ from two by at most $(12+o(1))\delta$. This coefficient is sharp.
+
+\textbf{Theorem 2.} Along any sequence at the unit gap with $R,L\to\infty$ and $\epsilon\downarrow0$ positive, $Q_\epsilon\to M$ if and only if eventually each configuration is a checkerboard and
+\[
+\frac{L}{\epsilon}\min_{F_0}
+             \|\pi_E|_{F_0}\|\ \le\ \tfrac12+o(1).
+\]
+Take $F_0$ over the planes spanned by two roots of that checkerboard making angle $60^\circ$. Roots here are shortest nonzero difference vectors. The norm is the sine of the largest principal angle between $F$ and $F_0$.
+
+\textbf{Theorem 3.} At centered ball density one half take $T=\pi^2/a\ge T_0$ with $a>0$, $S=\exp(\kappa T)$. Require a qualifying window (that is, $R,L\ge R_0$ and $Q_{\epsilon_0}\ge M-\eta$, with no Fourier assumption on the competitor) inside every four-ball of radius $S$, or a periodic configuration with at most $S$ sites per period cell and a single qualifying window of any size $R,L\ge R_0$. Then the lower limiting energy per point for $\exp(-a|x-y|^2)$ is at least that of $D_4$. Use ordered pairs of distinct occurrences in the same centered ball and divide by its population before taking the lower limit. Periodic equality forces congruence. Here $T_0,\kappa>0$ are absolute and periodic means a finite list of translates of a common full-rank lattice. All three theorems use a common choice of window constants.
+
+\subsection*{I. A planar measure from a window}
+
+We use the sharp planar Fourier certificate of OpenAI \cite[Theorem~1.1 and (5.5)]{OpenAI2026}, the planar argument of \cite[Part~6, \S\S\,2--5]{GoelDeterminants2026} and the conditional averaging in \cite[Part~8, \S\,I]{GoelSections2026}. The difference from \cite[Part~6]{GoelDeterminants2026} is that the projected set need have no local count bound, even after merging nearby points. We do not assume its limit is discrete. The difference from \cite[Part~8]{GoelSections2026} is that both factors are two-dimensional, so the triangular equality case occurs.
+
+\paragraph{1. Joint averaging.}
+
+Fix coordinates $(y,x)\in E\times F$ after a rigid motion. Consider configurations $X_j$ on windows $C_j$ as in the first limit in Theorem 1. We give a local version for the transfer in Section~III. Assume uniformly bounded counts on unit balls centered in the windows. Assume also that translates about \textbf{any} centers inside, at distances tending to infinity from the boundary, have vaguely convergent subsequences and all such limits have the unit gap. These hypotheses hold in particular for gaps tending to one, by \cite[Part~II, \S\,I]{GoelHighDensity2026}. Define
+\[
+\sigma_j=|D_{L_j}|^{-1}\sum_{p\in X_j\cap C_j}\delta_{y_p}.
+\]
+This measure has uniformly bounded unit-disk masses by the count cap and a covering by $O(L_j^2)$ unit balls. Sample $(a,b)$ uniformly in the product of disks and translate $X_j$ by $-(a,b)$ and $\sigma_j$ by $-a$. Pass to a limit in law $(X_*,\sigma)$ in the vague topology. To justify compactness one may first condition on distance at least $\sqrt{\min(R_j,L_j)}$ from the boundary. The discarded probability tends to zero, and the conditioned translates are relatively compact by hypothesis and local bounds. Their limits have the unit gap. The limit law is stationary, since every fixed translation has negligible relative boundary cost. Translations along $F$ leave $\sigma$ fixed.
+
+Almost surely
+\begin{equation}\label{eq:part7_1}
+\mathbb E[X_* \mid \sigma]=\sigma(dy)\,dx .
+\end{equation}
+Test with $\phi(y)\psi(x)$ continuous of compact support times a bounded continuous functional of the translated $\sigma_j$. Use $X_j|_{C_j}$ in this computation. Restriction does not change the limiting local law and ensures bounded evaluations even near the boundary. Integrate in $b$ first. Except in a fixed-width boundary strip of $D_{L_j}$ each site contributes the factor $|D_{L_j}|^{-1}\int\psi$. In the support of the translated transverse test only $O(L_j)$ sites meet this strip. The total error is $O(L_j^{-1})$. Pass to the limit, using a countable determining family for \eqref{eq:part7_1}. It follows that $\sigma$ has transform $w\delta_0$ on the open unit disk almost surely, by testing the unit gap on a compact subdisk times a small frequency disk about zero in the other factor. The uniform local bounds (using restricted approximants on $X_j|_{C_j}$ to control Schwartz tails) give Schwartz convergence, and we may again use a countable dense family. In particular the intensity of $\sigma$ is $w$ by stationarity and convolution.
+
+\paragraph{2. Sharp bound and equality.}
+
+Let $\Gamma$ be the mean autocorrelation of $\sigma$ as in \cite[Part~8, \S\,I.2]{GoelSections2026}. Explicitly for a continuous test $\varphi$ of compact support and a continuous compactly supported probability density $\chi$,
+\[
+\Gamma(\varphi)=\mathbb E\iint \chi(y)\varphi(y-y')\,d\sigma(y)d\sigma(y')
+   =\lim_j |D_{R_j}|^{-1}\iint \varphi(y-y')\,d\sigma_j(y)d\sigma_j(y').
+\]
+The second equality follows by averaging the translated cutoff. Only a fixed-width strip of area $O(R_j)$ contributes to the discrepancy before division by area. Products pass to the limit by uniform local mass bounds. The finite difference measures have uniform masses on translated unit disks, so convergence also holds for Schwartz tests and $\widehat\Gamma$ is positive. Convolution with the inner measure and the intensity at the outer point give $\widehat\Gamma=w^2\delta_0$ on the open unit disk.
+
+Selecting the maximizing subsequence realizing the upper limit of $Q_{\epsilon_j}$ before passing to the joint limit $(X_*,\sigma)$ in \S\,I.1, shrinking a nonnegative continuous cutoff equal to one near difference zero gives
+\[
+\limsup_j Q_{\epsilon_j}\le\Gamma(\{0\})
+ \le\int\widehat f\,d\Gamma=\int f\,d\widehat\Gamma
+ \le w^2/\alpha .
+\]
+Here the real radial Schwartz certificate has $\widehat f(0)=1$, $\widehat f\ge0$, $f(0)=1/\alpha$ and $f\le0$ at radii at least one. This proves the uniform bound.
+
+If the upper limit is $M$, then all off-zero differences of support points of $\sigma$ have squared lengths in $(4/3)\mathbb Z_{>0}$ almost surely. Indeed $\widehat f$ has zero integral off zero against $\Gamma$, so by nonnegativity and exhaustion of the windows the same holds in each realization outside a null set. Any violating support pair gives two positive-mass neighborhoods with positive contribution, by (5.5) of the certificate. Following the even integral lattice method of Cohn and Elkies~\cite[\S\,8]{CE2003} (via \cite[p.~24]{OpenAI2026}) and \cite[Part~6, \S\,2]{GoelDeterminants2026}, after scaling by $\sqrt{3/2}$ the difference group has even squared norms and integral inner products by polarization. It is discrete. Lower rank contradicts the planar gap by frequency repetition in the orthogonal direction. Its Gram determinant is positive and zero or three modulo four, hence at least three. In original units the support therefore lies on a lattice translate of area at least $1/\alpha$. Its reciprocal has minimum at least one by frequency repetition up to phase. Reduced basis area is at least $\alpha$, so both estimates are equalities. The lattice is triangular of minimum $2/\sqrt3$.
+
+By \eqref{eq:part7_1}, almost surely every point of $X_*$ projects into that same support. Indeed test on a countable base of open disks of zero $\sigma$-mass times bounded disks, conditioning on $\sigma$. Thus \cite[Part~6, \S\S\,3--5]{GoelDeterminants2026} apply to $X_*$, giving a checkerboard almost surely. They require only containment over such a triangular lattice at this step. In particular \cite[Part~6, \S\,4]{GoelDeterminants2026} isolates each planar fiber by interpolation and applies the sharp certificate a second time. \cite[Part~6, \S\,5]{GoelDeterminants2026} then recovers the placements and \cite[Part~II, Theorem~2]{GoelHighDensity2026} transfers rigidity from the limiting translate.
+
+\subsection*{II. Angular resolution for checkerboards}
+
+Throughout this section take $X$ a rigid copy of $D_4$. We show how to recognize the direction at equality. This also proves attainment. Section~III gives the reduction to checkerboards for Theorem 2.
+
+\paragraph{1. Limiting planes.}
+
+Keep $D_4$ fixed and move the windows. Suppose $Q_\epsilon\to M$. Take any subsequential limit $E_0,F_0$ of their direction pairs. Section~I gives a translate of $D_4$ projecting in $E_0$ into a triangular coset of minimum $2/\sqrt3$. Indeed apply that part in coordinates moving with the windows, chosen to converge in orientation. All local limits are translates of the same rotated lattice by compactness modulo the lattice. The actual projected group is the full triangular lattice. Otherwise its reciprocal would have arbitrarily short nonzero vectors or area below $\alpha$, impossible by minimum one since it lies in $D_4^*=\mathbb Z^4\cup(\mathbb Z+1/2)^4$.
+
+The kernel lattice $D_4\cap F_0$ has area $2\alpha=\sqrt3$ by lifting a basis of the projection and taking volumes. In a reduced basis the shorter square is at most two by area and at least two by minimum. Thus both squares are two and the absolute inner product is one. Conversely any such root pair spans the entire kernel lattice in its plane, by the same area lower bound. The projection is a lattice of area $1/\alpha$ by the basis argument in reverse (the kernel is primitive). Its reciprocal has minimum at least one, hence it is triangular. Such pairs exist, for example $e_1-e_2,e_1-e_3$. There are only finitely many choices.
+
+\paragraph{2. The scale of the tilt.}
+
+Along this subsequence write $s=\|\pi_E|_{F_0}\|\to0$. We first prove $sL=O(\epsilon)$. Take a root $b$ of the spanning pair with $|\pi_E b|\ge c s$ for an absolute $c>0$ by the fixed angle. For $s>0$ consider the set
+\[
+V=\{v\in D_4:|\pi_Ev|\le\epsilon,\ |\pi_Fv|\le 2L\}.
+\]
+It has at least a constant times $L^2$ members, since each point of $C$ uses only these differences, $Q_\epsilon$ stays bounded away from zero and the population is $O(R^2L^2)$ by a unit covering. For $0\le k\le\min(L,1/s)$ integral, the translates $V+kb$ all lie in a product of disks of bounded and $O(L)$ radii respectively, containing only $O(L^2)$ lattice points. Their overlap multiplicity is at most $1+2\epsilon/(cs)$ by the projected displacement. Consequently
+\[
+\min(sL,1)\ll s+\epsilon .
+\]
+Since the right hand side tends to zero and $L\to\infty$, this gives $sL=O(\epsilon)$ by absorption. The zero case is immediate.
+
+\paragraph{3. The limiting fraction.}
+
+Suppose now $F_0$ is any such root plane and $sL=O(\epsilon)$, without presupposing equality. Use the same definition of $V$ also at $s=0$. For $v$ counted in $V$ we have $|\pi_{E_0}v|\le\epsilon+s|v|=O(\epsilon)$ since $\|\pi_{E_0}-\pi_E\|=s$. Thus all counted pairs are in the same $F_0$ fiber.
+
+Center the window at zero by translating the lattice. Parametrize a fiber by its $F$ coordinate $x$. Its $E$ coordinate has the form
+\[
+y=y_0+B x,\qquad B=(\pi_E|_{F_0})(\pi_F|_{F_0})^{-1}.
+\]
+The points $y_0$ form the inverse image under $\pi_{E_0}|_E$ of the projected lattice coset. Their density tends to $\alpha$. Within each fiber the $x$ coordinates form a translated lattice of area tending to $\sqrt3$, the projection of the kernel lattice to $F$. Both kinds of lattices have uniformly bounded fundamental domains. Put $A=LB/\epsilon$. Its norm is $Ls/(\epsilon\sqrt{1-s^2})$ by principal angles. A full fiber disk is included for $|y_0|\le R-O(\epsilon)$ and none meets the window beyond $R+O(\epsilon)$. The number in the intervening strip is $O(R)$ by bounded cells. Thus there are $(\alpha+o(1))|D_R|$ full fiber disks, and the strip contributes $o(1)$ to $Q_\epsilon$.
+
+Pass to convergent orthonormal frames and $A\to A_*$ along a subsequence. Uniformly in the fiber shift, counting $x/L$ in the unit disk gives area measure after multiplication by the cell area divided by $L^2$. The same holds for ordered pairs, by cell approximation on the product. The test $|A(x/L-x'/L)|\le1$ has limiting boundary of measure zero, including when $A_*=0$ since then equality never occurs. Thus, writing $U,U'$ for independent uniform points in the unit disk,
+\[
+Q_\epsilon\longrightarrow
+           \frac{\alpha}{3}\Pr\big\{|A_*(U-U')|\le1\big\}.
+\]
+The coefficient is $M$. The probability equals one exactly for $\|A_*\|\le1/2$, since the difference has positive density throughout the open disk of radius two. This proves both directions of the angular assertion by subsequences and the finiteness of the root planes. Rotating one direction of $F_0$ by any fixed multiple of $\epsilon/L$ realizes the corresponding limiting norm, so the threshold is sharp.
+
+\subsection*{III. Local rigidity and recurrence}
+
+\paragraph{1. Regular balls.}
+
+For all sufficiently small fixed $\delta_0>0$ and suitable positive window constants, one qualifying window for a gap of radius $1-\delta$, $0\le\delta\le\delta_0$, gives a regular ball of \cite[Part~II, Theorem~5]{GoelHighDensity2026}. Otherwise use $\epsilon_0,\eta,\delta_0\to0$ and $R_0\to\infty$. Section~I gives equality and hence a checkerboard limit in the interior. In detail the limiting law is supported on subsequential limits of translates from the interiors used in \S\,1 there. Convergence to any one checkerboard on a slightly larger fixed ball supplies the required neighbor inequalities on the regular ball for sufficiently late translates, by local convergence of point counts and positions with multiplicities. This is a contradiction.
+
+Apply \cite[Part~II, Theorem~2]{GoelHighDensity2026} at the unit gap and the end of \cite[Part~II, \S\,V]{GoelHighDensity2026} for shrinking gaps. This proves the implications of Theorem 1 and completes Theorem 2. The stretch example of \cite[Part~II, \S\,I]{GoelHighDensity2026} retains a qualifying window for small $\delta$. First take a fixed window on $D_4$ with its kernel a root plane of Section~II, no boundary sites and $Q_{\epsilon_0}>M-\eta/2$ using only pairs of equal projection. The strict slack and the positive projection tolerance preserve the test for all small stretches. This proves sharpness.
+
+\paragraph{2. Comparison under recurrence.}
+
+Use \cite[Part~1, \S\S\,IV.3--IV.4]{GoelSections2026} and \cite[Part~II, \S\,V]{GoelHighDensity2026}. Recall the mark of \cite[Part~II, \S\,V]{GoelHighDensity2026}, which includes a center where all sites within radius $r_0+1$ have squared neighbor errors at most $e_0/2$ at indices one and twenty-four. The fixed discrepancy there is
+\[
+Z(u)=\sum_{\phi\in\mathcal F}\int(1+|x-u|)^{-8}
+             |\phi*(X-w\,dx)(x)|^2\,dx
+\]
+for a finite family of Schwartz tests with frequency supports compactly inside the open unit ball, including a nonnegative test positive on the radius-three ball. Keep its tests and both original detected events.
+
+For periodic configurations there are fixed window constants $R_1,\epsilon_1,\eta_1>0$ and an enlargement of the finite family such that each qualifying window with these constants contains a mark or a point of discrepancy above a fixed positive threshold. Indeed otherwise exhaust a countable determining family as in \cite[Part~II, \S\,V]{GoelHighDensity2026} with thresholds tending to zero and take $R_1\to\infty$, $\epsilon_1,\eta_1\to0$. The positive test bounds unit counts at each point of the window by integrating over its unit neighborhood. At every translated interior center the same test gives a uniform polynomial growth bound on unit counts at displacement $v$, of order $O((1+|v|)^4)$ by the weight. This gives compactness and convergence on Schwartz tests. Vanishing discrepancy gives the exact gap in each limit and the positive test gives translation boundedness, as in \cite[Part~II, \S\,V]{GoelHighDensity2026}. Section~I now yields a checkerboard interior limit, forcing marks as in \S\,1. This proves the detection claim.
+
+Take common constants with $R_0>2R_1$, $0<\epsilon_0<\epsilon_1/2$ and $0<\eta<\min(\eta_1/2,M/2)$, tightening the previous choices if needed. In the periodic argument of \cite[Part~II, \S\,V]{GoelHighDensity2026} a bad cube now has a mark or detected discrepancy within $S$ in the recurring case. In the former alternative a path to the mark from the bad cube gives one of the two original detected events. Discrepancy moves to a nearest grid center with loss at most $2^8$. The union bound therefore costs $O((1+S)^4)$ as before, absorbed by taking $4\kappa$ smaller than the exponential decay exponent there. In the periodic population case the embedded-ball argument there needs just one detection, obtained in the same way from one window and a bad cube, regardless of the path length.
+
+For general competitors use the copying argument of \cite[Part~II, \S\,V]{GoelHighDensity2026} and \cite[Part~1, \S\,IV.4]{GoelSections2026} at fixed $T$. Outside the exceptional centers near seams, spares and padding, the window inside the original radius-$S$ ball copies in full with a common dilation $\lambda$ arbitrarily close to one. The radii and projection tolerance scale linearly and the denominator in $Q$ scales by $\lambda^6$. Thus the retained pairs satisfy the internal test by the strict buffers, and a mark or detection lies within $2S$ of each nonexceptional center. The same exceptional-center estimate and union bound in \cite[Part~II, \S\,V]{GoelHighDensity2026} prove Theorem 3.
+
+\paragraph{3. A covering formulation.}
+
+In a product window $D_R^E\times D_L^F$ with both lower size bounds $R,L\ge R_0$, one sufficient test for a qualifying window is to cover at least $(w-\tau)|D_R||D_L|$ occurrences in it by at most $(\alpha+\tau)|D_R|$ tubes of radius $\epsilon_0/2$ parallel to $F$, for a sufficiently small fixed $\tau>0$. Assign each covered occurrence to one tube and apply Cauchy--Schwarz to the assigned counts. The quotient is at least $(w-\tau)^2/(\alpha+\tau)>M-\eta$. No local upper bound on the number of tubes is required.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{15}
+
+\bibitem{CE2003}
+H.~Cohn and N.~Elkies,
+\emph{New upper bounds on sphere packings I},
+Ann. of Math. (2) \textbf{157} (2003), no.~2, 689--714, \href{https://arxiv.org/abs/math/0110009}{arXiv:math/0110009}
+
+\bibitem{CK2008}
+H.~Cohn and A.~Kumar,
+\emph{Counterintuitive ground states in soft-core models},
+2008, \href{https://arxiv.org/abs/0811.1236}{arXiv:0811.1236}
+
+\bibitem{CKS2009}
+H.~Cohn, A.~Kumar, and A.~Sch\"urmann,
+\emph{Ground states and formal duality relations in the Gaussian core model},
+Phys. Rev. E \textbf{80} (2009), 061116, \href{https://arxiv.org/abs/0911.2169}{arXiv:0911.2169}
+
+\bibitem{Goel2026}
+D.~Goel,
+\emph{Four-dimensional crystallization holds for steep forces, settling Torquato--Stillinger's (2008) 4D Gaussian-core conjecture at low density},
+Zenodo (December 2026), \href{https://doi.org/10.5281/zenodo.25582075}{doi:10.5281/zenodo.25582075}
+
+\bibitem{GoelHighDensity2026}
+D.~Goel,
+\emph{The Torquato--Stillinger (2008) 4D Gaussian Crystallization Conjecture Holds at High Density for Structured Non-Lattice Classes},
+Zenodo (December 2026), \href{https://doi.org/10.5281/zenodo.25771324}{doi:10.5281/zenodo.25771324} \textperiodcentered{} \href{https://mathpreprints.org/XKXKH.DPWPQ}{mathpreprints.org/XKXKH.DPWPQ}
+
+\bibitem{GoelGrids2026}
+D.~Goel,
+\emph{Torquato--Stillinger's (2008) 4D Gaussian Crystallization Conjecture Holds at All Rates on Selected Locally Deformed Finer Checkerboard Grids and at High Density for Quarter-Integral Squared Distances},
+Zenodo (December 2026), \href{https://doi.org/10.5281/zenodo.25771904}{doi:10.5281/zenodo.25771904} \textperiodcentered{} \href{https://mathpreprints.org/FKTPN.BGPRL}{mathpreprints.org/FKTPN.BGPRL}
+
+\bibitem{GoelLocalSampling2026}
+D.~Goel,
+\emph{One 24-Cell Overlap Linearly Stabilizes 4D Checkerboard Fourier Pairs, While Sub-Unit Gaps Allow Aperiodicity},
+Zenodo (December 2026), \href{https://doi.org/10.5281/zenodo.25771960}{doi:10.5281/zenodo.25771960} \textperiodcentered{} \href{https://mathpreprints.org/RBZNB.MBGWH}{mathpreprints.org/RBZNB.MBGWH}
+
+\bibitem{GoelDeterminants2026}
+D.~Goel,
+\emph{At High Density, the Torquato--Stillinger (2008) 4D Gaussian Crystallization Conjecture Holds Across Selected Multi-Period, Planar, and Varying Bravais-Layer Classes},
+Zenodo (December 2026), \href{https://doi.org/10.5281/zenodo.25772093}{doi:10.5281/zenodo.25772093} \textperiodcentered{} \href{https://mathpreprints.org/TPHMK.HCLNJ}{mathpreprints.org/TPHMK.HCLNJ}
+
+\bibitem{GoelSections2026}
+D.~Goel,
+\emph{Single Dense Periodic Sections (Through 11 Sites or Squared Area 48) with Recurrence and Covering-Threshold Parallel Lines Satisfy the Torquato--Stillinger (2008) 4D Gaussian Conjecture at High Density},
+Zenodo (December 2026), \href{https://doi.org/10.5281/zenodo.25775817}{doi:10.5281/zenodo.25775817} \textperiodcentered{} \href{https://mathpreprints.org/WDRQW.CPVFH}{mathpreprints.org/WDRQW.CPVFH}
+
+\bibitem{Li26v1}
+K.~Li,
+\emph{The Sphere Packing Problem in Dimension 4},
+Hexagon v1 (December 2026), \href{https://hexagonmath.org/2612.02146v1}{hexagon:2612.02146v1}
+
+\bibitem{Li26v2}
+K.~Li,
+\emph{The Sphere Packing Problem in Dimension 4},
+Hexagon v2 (December 2026), \href{https://hexagonmath.org/2612.02146v2}{hexagon:2612.02146v2}
+
+\bibitem{LuoWei2026}
+S.~Luo and J.~Wei,
+\emph{On minima of theta and Epstein zeta functions in dimension four},
+2026, \href{https://arxiv.org/abs/2609.37615}{arXiv:2609.37615}
+
+\bibitem{OpenAI2026}
+OpenAI,
+\emph{A sharp Fourier certificate for planar circle packing},
+September 23, 2026
+
+\bibitem{TS2008}
+S.~Torquato and F.~H.~Stillinger,
+\emph{New duality relations for classical ground states},
+Phys. Rev. Lett. \textbf{100} (2008), 020602
+
+\end{thebibliography}
+
+\end{document}
